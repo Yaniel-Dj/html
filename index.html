@@ -69,6 +69,10 @@
     }
     h1 { margin: 0; text-align: center; font-size: clamp(27px,6vw,32px); letter-spacing: -.9px; font-weight: 650; }
     .subtitle { margin: 10px 0 31px; text-align: center; color: var(--muted); font-size: 14px; }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; margin: 0 0 25px; border: 1px solid rgba(255,255,255,.16); border-radius: 16px; background: rgba(0,0,0,.12); }
+    .auth-tab { min-height: 42px; border: 0; border-radius: 12px; color: #c6d1e4; background: transparent; font: inherit; font-size: 13px; cursor: pointer; }
+    .auth-tab[aria-selected="true"] { color: #10213b; font-weight: 700; background: linear-gradient(115deg,#e8f6ff,#a0cfff 60%,#d0beff); box-shadow: 0 4px 14px rgba(91,151,230,.2); }
+    [hidden] { display: none !important; }
     .field { margin: 0 0 19px; }
     .field label { display: block; margin: 0 0 9px 3px; color: #e3eafa; font-size: 13px; font-weight: 550; }
     .input-wrap { position: relative; }
@@ -144,8 +148,14 @@
       <div class="content">
         <div class="brand" aria-label="Yaniel">Y</div>
         <h1 id="title">Bienvenido</h1>
-        <p class="subtitle">Inicia sesión para continuar</p>
+        <p class="subtitle" id="authSubtitle">Inicia sesión para continuar</p>
 
+        <div class="auth-tabs" role="tablist" aria-label="Acceso a la cuenta">
+          <button class="auth-tab" id="loginTab" type="button" role="tab" aria-selected="true" aria-controls="loginPanel">Iniciar sesión</button>
+          <button class="auth-tab" id="registerTab" type="button" role="tab" aria-selected="false" aria-controls="registerPanel">Crear cuenta</button>
+        </div>
+
+        <div id="loginPanel">
         <form id="loginForm" novalidate>
           <div class="field">
             <label for="username">Usuario</label>
@@ -189,6 +199,39 @@
           <button class="submit" type="submit">Iniciar sesión <span aria-hidden="true">→</span></button>
           <p class="message" id="message" role="status" aria-live="polite"></p>
         </form>
+        </div>
+
+        <div id="registerPanel" hidden>
+          <form id="registerForm" novalidate>
+            <div class="field">
+              <label for="registerUsername">Nombre de usuario</label>
+              <div class="input-wrap"><input id="registerUsername" name="username" type="text" placeholder="Elige un usuario" minlength="3" maxlength="20" autocomplete="username" required></div>
+            </div>
+            <div class="field">
+              <label for="registerEmail">Correo electrónico</label>
+              <div class="input-wrap"><input id="registerEmail" name="email" type="email" placeholder="tu@correo.com" autocomplete="email" required></div>
+            </div>
+            <div class="field">
+              <label for="registerPassword">Contraseña</label>
+              <div class="input-wrap"><input id="registerPassword" name="password" type="password" placeholder="Mínimo 8 caracteres" minlength="8" autocomplete="new-password" required></div>
+            </div>
+            <div class="field">
+              <label for="confirmPassword">Confirmar contraseña</label>
+              <div class="input-wrap"><input id="confirmPassword" name="confirmPassword" type="password" placeholder="Repite la contraseña" minlength="8" autocomplete="new-password" required></div>
+            </div>
+            <div class="field captcha-box">
+              <label for="registerCaptchaInput">Verificación numérica</label>
+              <div class="captcha-row">
+                <output class="captcha-code" id="registerCaptchaCode" aria-label="Código CAPTCHA">0000</output>
+                <button class="captcha-refresh" id="refreshRegisterCaptcha" type="button" aria-label="Generar otro código">↻</button>
+                <div class="input-wrap"><input id="registerCaptchaInput" name="captcha" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Código" autocomplete="off" required></div>
+              </div>
+              <p class="captcha-hint">Escribe los 4 números que aparecen.</p>
+            </div>
+            <button class="submit" type="submit">Crear mi cuenta <span aria-hidden="true">→</span></button>
+            <p class="message" id="registerMessage" role="status" aria-live="polite"></p>
+          </form>
+        </div>
 
         <p class="footer">Protegido por <strong>Yaniel</strong> · © <span id="year"></span></p>
       </div>
@@ -202,6 +245,14 @@
     const message = document.getElementById('message');
     const captchaCode = document.getElementById('captchaCode');
     const captchaInput = document.getElementById('captchaInput');
+    const loginTab = document.getElementById('loginTab');
+    const registerTab = document.getElementById('registerTab');
+    const loginPanel = document.getElementById('loginPanel');
+    const registerPanel = document.getElementById('registerPanel');
+    const authSubtitle = document.getElementById('authSubtitle');
+    const registerMessage = document.getElementById('registerMessage');
+    const registerCaptchaCode = document.getElementById('registerCaptchaCode');
+    const registerCaptchaInput = document.getElementById('registerCaptchaInput');
 
     function generateCaptcha() {
       const code = String(Math.floor(1000 + Math.random() * 9000));
@@ -209,7 +260,28 @@
       captchaInput.value = '';
     }
 
+    function generateRegisterCaptcha() {
+      registerCaptchaCode.textContent = String(Math.floor(1000 + Math.random() * 9000));
+      registerCaptchaInput.value = '';
+    }
+
+    function setAuthMode(mode) {
+      const isLogin = mode === 'login';
+      loginPanel.hidden = !isLogin;
+      registerPanel.hidden = isLogin;
+      loginTab.setAttribute('aria-selected', String(isLogin));
+      registerTab.setAttribute('aria-selected', String(!isLogin));
+      authSubtitle.textContent = isLogin ? 'Inicia sesión para continuar' : 'Crea tu cuenta Yaniel';
+      message.textContent = '';
+      registerMessage.textContent = '';
+      if (!isLogin) generateRegisterCaptcha();
+    }
+
+    loginTab.addEventListener('click', () => setAuthMode('login'));
+    registerTab.addEventListener('click', () => setAuthMode('register'));
     generateCaptcha();
+    generateRegisterCaptcha();
+    document.getElementById('refreshRegisterCaptcha').addEventListener('click', generateRegisterCaptcha);
     document.getElementById('refreshCaptcha').addEventListener('click', generateCaptcha);
     document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -242,6 +314,42 @@
       message.style.color = '#ffe2a8';
       message.textContent = 'CAPTCHA correcto. Interfaz de demostración: conecta este formulario a tu sistema de autenticación.';
       generateCaptcha();
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const username = document.getElementById('registerUsername').value.trim();
+      const email = document.getElementById('registerEmail').value.trim();
+      const newPassword = document.getElementById('registerPassword').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const enteredCode = registerCaptchaInput.value.trim();
+      registerMessage.style.color = '#ffd0d0';
+
+      if (!username || !email || !newPassword || !confirmPassword) {
+        registerMessage.textContent = 'Completa todos los campos.';
+        return;
+      }
+      if (username.length < 3) {
+        registerMessage.textContent = 'El usuario debe tener al menos 3 caracteres.';
+        return;
+      }
+      if (newPassword.length < 8) {
+        registerMessage.textContent = 'La contraseña debe tener al menos 8 caracteres.';
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        registerMessage.textContent = 'Las contraseñas no coinciden.';
+        return;
+      }
+      if (!/^\\d{4}$/.test(enteredCode) || enteredCode !== registerCaptchaCode.textContent) {
+        registerMessage.textContent = 'El CAPTCHA no es correcto. Inténtalo de nuevo.';
+        generateRegisterCaptcha();
+        return;
+      }
+
+      registerMessage.style.color = '#ffe2a8';
+      registerMessage.textContent = 'Datos validados en esta demostración. Conecta el formulario a un backend para crear la cuenta.';
+      generateRegisterCaptcha();
     });
 
     document.getElementById('forgotPassword').addEventListener('click', (event) => {
