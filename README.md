@@ -1,56 +1,49 @@
-# Yaniel — Inicio de sesión Liquid Glass
+# Yaniel HTML Gifts
 
-Página de inicio de sesión de demostración con una interfaz inspirada en **Liquid Glass de iOS**. Está construida en un único archivo HTML e incluye los estilos CSS y la lógica JavaScript.
+Biblioteca gratuita de páginas y herramientas HTML. Cada recurso podrá tener una vista previa para probarlo y un enlace para descargar el archivo original.
 
-## Características
+## Página principal
 
-- Diseño Liquid Glass con transparencias, desenfoque, reflejos y fondos degradados.
-- Interfaz adaptable a móviles, tabletas y escritorio.
-- Inicio de sesión con usuario y contraseña.
-- Formulario de registro con nombre de usuario, correo electrónico, contraseña y confirmación.
-- Validación básica de campos y coincidencia de contraseñas en el navegador.
-- Opción para mostrar u ocultar la contraseña.
-- Opción «Recordarme».
-- Enlace de recuperación de contraseña preparado como punto de integración.
-- CAPTCHA numérico de 4 cifras generado al cargar la página.
-- Botón para generar un nuevo CAPTCHA.
-- CAPTCHA numérico independiente de 4 cifras para inicio de sesión y registro.
-- Validación del código antes de continuar.
-- Accesibilidad básica y respeto por la preferencia de movimiento reducido del dispositivo.
+- [Abrir catálogo](./index.html)
+- [Proyecto de inicio de sesión y registro](./login.html)
 
-## Vista previa
+## Cómo funciona
 
-La página principal está en:
+La página principal muestra los HTML que se vayan incorporando a la colección. Cada recurso tendrá:
+- Nombre y descripción.
+- Vista previa en el navegador.
+- Descarga directa del archivo HTML.
+- Un enlace compartible.
 
-- [index.html](./index.html)
+Los archivos se guardan en este repositorio de GitHub. Para publicar el catálogo, habilita **GitHub Pages** desde **Settings → Pages**, seleccionando la rama `main` y la carpeta raíz.
 
-## Cómo utilizarlo
+## Añadir un nuevo HTML al catálogo
 
-1. Clona o descarga este repositorio.
-2. Abre `index.html` en un navegador moderno.
-3. Para publicarlo como sitio estático, puedes habilitar GitHub Pages desde **Settings → Pages** y seleccionar la rama `main` y la carpeta raíz.
+1. Sube el archivo HTML al repositorio, por ejemplo dentro de la carpeta `gifts/`.
+2. Abre `index.html` y añade un objeto al arreglo `gifts` del script.
+3. Completa estos campos:
+   - `title`: nombre del recurso.
+   - `description`: descripción breve.
+   - `icon`: símbolo que lo identifica.
+   - `preview`: ruta del HTML que se abrirá como vista previa.
+   - `file`: ruta del archivo original que se descargará.
+4. Guarda los cambios. El catálogo mostrará automáticamente la nueva tarjeta.
 
-## Estructura
+Ejemplo de entrada:
 
+```js
+{
+  title: "Mi nueva plantilla",
+  description: "Descripción del HTML gratuito.",
+  icon: "✦",
+  preview: "./gifts/mi-plantilla.html",
+  file: "./gifts/mi-plantilla.html"
+}
 ```
-html/
-├── index.html
-└── README.md
-```
 
-## Importante: autenticación y seguridad
+## Proyecto de inicio de sesión
 
-Este proyecto es actualmente una **interfaz de demostración**. El formulario de registro valida los datos en el navegador, pero no guarda usuarios ni crea cuentas; el inicio de sesión tampoco crea sesiones ni comprueba credenciales contra una base de datos.
-
-El CAPTCHA actual se genera y valida en JavaScript dentro del navegador. Sirve como comprobación visual básica, pero **no es una protección de seguridad real**, porque el código puede inspeccionarse o manipularse desde el cliente. Antes de utilizar esta página en producción:
-
-- Implementa el registro y la autenticación en un backend (por ejemplo, PHP) y guarda los usuarios en una base de datos.
-- Almacena las contraseñas con un algoritmo seguro de hash (por ejemplo, Argon2id o bcrypt); nunca las guardes en texto plano.
-- Valida el CAPTCHA también en el servidor, usando un valor aleatorio almacenado del lado del servidor y con caducidad.
-- Aplica límites de intentos y protección contra ataques automatizados.
-- Usa HTTPS y gestiona las sesiones mediante cookies seguras.
-
-El enlace de recuperación de contraseña también debe conectarse a un flujo real de recuperación.
+El diseño Liquid Glass de inicio de sesión y registro se conserva por separado en [login.html](./login.html). Es una demostración de frontend: no crea usuarios, no guarda cuentas ni valida credenciales con una base de datos. Su CAPTCHA también se valida únicamente en el navegador y no constituye protección real de seguridad.
 
 ## Tecnologías
 
@@ -60,4 +53,4 @@ El enlace de recuperación de contraseña también debe conectarse a un flujo re
 
 ---
 
-Proyecto personal **Yaniel**.
+Proyecto **Yaniel HTML Gifts**.
