@@ -1,1 +1,1098 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1220"><meta name="description" content="Landing page para presentar un reino WoW y sus características."><title>Portal del reino · Yaniel HTML Gifts</title><style>:root{color-scheme:dark;--bg:#0b1220;--panel:#131f30;--gold:#e7c77d;--muted:#aebbd0;--line:#d9c18b55}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#294768 0,transparent 48%),var(--bg);color:#f4f0e7;font-family:Georgia,"Times New Roman",serif;transition:background .25s,color .25s}a{color:inherit;text-decoration:none}.wrap{width:min(960px,calc(100% - 32px));margin:auto;padding:24px 0 60px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 18px;color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase}.top a{font-weight:bold}.top span{color:var(--muted);font:11px Arial}.hero{text-align:center;padding:65px 0 42px}.sigil{color:var(--gold);font-size:42px}.huge{font:bold clamp(65px,14vw,120px) Arial;text-shadow:0 0 35px #d4ad5544}.eyebrow{color:var(--gold);font:11px Arial;letter-spacing:4px}.hero h1{font-size:clamp(35px,7vw,65px);margin:14px 0}.hero em{color:var(--gold);font-style:normal}.lead{color:var(--muted);font:15px/1.7 Arial;max-width:600px;margin:0 auto 25px}.panel,.tiles article{background:linear-gradient(145deg,#1a2b40,#101a29);border:1px solid var(--line);padding:25px;border-radius:14px;box-shadow:0 18px 45px #0004;margin:18px auto}.narrow{width:min(560px,100%)}.center{text-align:center}.panel h2,.tiles h2{color:var(--gold)}.muted{color:var(--muted);font:12px/1.6 Arial}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border:1px solid #e7c77d;background:linear-gradient(#e7cf91,#b28a49);color:#1b1a16;border-radius:8px;font-weight:bold;font-size:13px;cursor:pointer;margin:5px}.ghost{background:transparent;color:#f4e3bc;border-color:var(--line)}label{display:block;color:var(--muted);font:12px Arial;margin:12px 0}input,select,textarea{display:block;width:100%;padding:12px;margin-top:7px;border:1px solid var(--line);border-radius:7px;background:#091321;color:#fff;font:14px Arial}input[type=checkbox]{display:inline;width:auto}input[type=range]{padding:0}textarea{resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.tiles article{margin:0}.tiles article>b{font-size:27px;color:var(--gold)}.narrow .display{font:40px monospace;text-align:right;padding:20px;overflow:auto}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.key{padding:17px 5px;border:1px solid var(--line);border-radius:8px;background:#23364c;color:#fff;font-size:17px}.key.accent{background:#9c743d;color:#160f08}.swatch{height:190px;border-radius:12px;border:1px solid #fff5;margin-bottom:20px}.qrbox{display:grid;place-items:center;margin:20px}.qrbox img{width:220px;max-width:100%;background:white;padding:8px;border-radius:8px}.timer{font:bold clamp(40px,9vw,70px) monospace;color:var(--gold);padding:25px 0}.laps{color:var(--muted);text-align:left}.checks{display:grid;grid-template-columns:1fr 1fr}.checks label{display:flex;gap:8px;align-items:center}.result{display:flex;gap:8px;align-items:center}.result input{flex:1}.demo-nav{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border:1px solid var(--line);border-radius:10px;background:#101c2b}.logo{color:var(--gold);font-weight:bold}.demo-nav #navlinks{display:flex;gap:20px}.menu-btn{display:none;background:none;border:0;color:white;font-size:22px}.clock{width:230px;height:230px;margin:15px auto 25px;border:5px solid #b28a49;border-radius:50%;position:relative;background:radial-gradient(circle,#273a50,#0b1420);box-shadow:0 0 0 8px #b28a4922,0 0 40px #0008}.clock:before{content:"XII";position:absolute;top:12px;left:calc(50% - 10px);color:var(--gold)}.hand{position:absolute;bottom:50%;left:50%;transform-origin:bottom;border-radius:5px}.hour{width:6px;height:60px;background:#e8d4a1}.minute{width:4px;height:83px;background:#d5e7f7}.second{width:2px;height:92px;background:#dc765d}.pin{position:absolute;left:calc(50% - 6px);top:calc(50% - 6px);width:12px;height:12px;background:var(--gold);border-radius:50%}.avatar{width:100px;height:100px;display:grid;place-items:center;border-radius:50%;margin:auto;background:#293f58;border:2px solid var(--gold);font-size:43px}.stats{display:flex;justify-content:center;gap:35px;margin:20px}.stats div{display:grid}.stats b{font-size:23px;color:var(--gold)}.stats small{color:var(--muted);font:10px Arial}.loader{width:110px;height:110px;border:3px solid #d7b96b44;border-top-color:var(--gold);border-radius:50%;margin:20px auto;display:grid;place-items:center;font-size:35px;color:var(--gold)}.loader.spinning{animation:spin 1.4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result-value{font-size:35px;color:var(--gold);margin:20px 0}.switch{display:flex;justify-content:center;align-items:center;gap:10px;color:var(--muted);font:13px Arial}.price{font-size:34px;color:var(--gold);margin:14px}.featured{outline:2px solid var(--gold)}canvas{display:block;max-width:100%;height:auto;margin:20px auto;background:repeating-conic-gradient(#888 0 25%,#aaa 0 50%) 50%/20px 20px;border:1px solid var(--line)}.theme-icon{font-size:70px;color:var(--gold)}body.light{color:#182235;background:linear-gradient(145deg,#e7effa,#f8f1df)}body.light .panel,body.light .tiles article{background:#fff;border-color:#b7c6d9}body.light .muted{color:#526176}body.light input,body.light select,body.light textarea{background:#fff;color:#172236}.weather-result{text-align:center;padding:25px;color:var(--gold);font-size:28px}.gamebar{display:flex;justify-content:space-around;gap:10px;color:var(--muted);font:13px Arial}.gamebar b{color:var(--gold)}.arena{height:310px;position:relative;overflow:hidden;margin:18px 0;border:1px solid var(--line);border-radius:10px;background:radial-gradient(circle at center,#1e3650,#08111d)}.bubble{position:absolute;width:48px;height:48px;border:1px solid #f5d98c;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8ed8ff 35%,#345c9b 75%);color:#13243a;cursor:pointer;box-shadow:0 0 20px #9ddcff99}.center{text-align:center}.qrbox img{display:block}@media(max-width:650px){.tiles{grid-template-columns:1fr}.demo-nav{flex-wrap:wrap}.menu-btn{display:block}.demo-nav #navlinks{display:none;width:100%;flex-direction:column;padding:15px 0}.demo-nav #navlinks.open{display:flex}.hero{padding:48px 0 28px}.two{grid-template-columns:1fr}}</style></head><body><div class="wrap" id="top"><header class="top"><a href="../index.html">✦ YANIEL · HTML GIFTS</a><span>WORLD OF WARCRAFT · HERRAMIENTA GRATUITA</span></header><main><h1 class="center">Portal del reino</h1><p class="muted center">Landing page para presentar un reino WoW y sus características.</p><section class="hero"><div class="sigil">✦</div><p class="eyebrow">WORLD OF WARCRAFT · COMUNIDAD</p><h1>Tu próxima leyenda<br><em>comienza aquí</em></h1><p class="lead">Reúne a tus aliados, explora Azeroth y escribe tu propia historia.</p><div class="actions"><a class="btn" href="#features">Explorar el reino</a><a class="btn ghost" href="#about">Conocer más</a></div></section><section id="features" class="tiles"><article><b>⚔</b><h2>Aventuras</h2><p>Prepárate para mazmorras, bandas y desafíos.</p></article><article><b>🛡</b><h2>Hermandad</h2><p>Encuentra aliados y comparte tus victorias.</p></article><article><b>🌌</b><h2>Azeroth</h2><p>Un mundo lleno de historias por descubrir.</p></article></section><section id="about" class="panel"><h2>El reino te espera</h2><p>Personaliza este texto con la información de tu comunidad, horarios y enlaces.</p><a class="btn ghost" href="#top">Volver arriba ↑</a></section></main><footer class="muted center">Plantilla independiente · HTML + CSS + JavaScript integrados · Yaniel HTML Gifts</footer></div><script></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<!-- Original project: project-1_landing-page | Source: https://github.com/Armanidrisi/frontend-projects -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+@import url("https://fonts.googleapis.com/css?family=Source+Sans+Pro");
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #f1f1f1;
+}
+
+header .navbar {
+  height: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  padding: 10px 26px;
+}
+
+header .navbar .logo {
+  font-size: 2rem;
+  font-weight: 600;
+  font-family: "Source Sans Pro", sans-serif;
+  color: #1f3569;
+}
+
+header .navbar #check {
+  display: none;
+}
+
+header .navbar #check:checked ~ .menu-items {
+  left: 0;
+}
+
+header .navbar #checkbtn {
+  font-size: 33px;
+  display: none;
+}
+
+header .navbar .menu-items {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s all ease-in-out;
+}
+
+header .navbar .menu-items li {
+  list-style: none;
+  padding: 0 20px;
+}
+
+header .navbar .menu-items li a {
+  text-decoration-line: none;
+  font-size: 18px;
+  color: #1f3569;
+  text-transform: uppercase;
+}
+
+#hero {
+  margin: auto;
+  display: flex;
+  flex-direction: row;
+  padding: 30px;
+  height: 550px;
+  justify-content: space-between;
+  width: 100%;
+}
+
+#hero .text {
+  margin: auto;
+  font-family: "Source Sans Pro", sans-serif;
+  text-align: center;
+}
+
+#hero .text h1 {
+  font-size: 55px;
+  color: #1f3569;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+#hero .text p {
+  font-size: 18px;
+  padding: 18px;
+}
+
+#hero .text button {
+  padding: 8px;
+  width: 40%;
+  border-radius: 40px;
+  border: none;
+  outline: none;
+  background: #1f3569;
+  color: white;
+}
+
+#hero .img {
+  margin: auto;
+}
+
+#hero .img img {
+  width: 550px;
+}
+
+#features {
+  margin: auto;
+  width: 100%;
+  height: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+}
+
+#features .content {
+  text-align: center;
+  font-family: "Source Sans Pro", sans-serif;
+}
+
+#features .content p {
+  font-size: 23px;
+  margin-bottom: 10px;
+  color: #5e80d2;
+}
+
+#features .content h2 {
+  font-size: 33px;
+  color: #1f3569;
+}
+
+#features .content img {
+  width: 650px;
+  margin-top: 30px;
+}
+
+#features .cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 10px;
+  margin: 40px 0;
+}
+
+#features .cards .card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 300px;
+  padding: 20px;
+  box-shadow: 0px 2px 0px rgba(0, 0, 0, 0.1);
+  border-radius: 5px;
+  text-align: left;
+  background-color: #fff;
+  font-family: "Source Sans Pro", sans-serif;
+  color: #1f3569;
+}
+
+#features .cards .card i {
+  font-size: 40px;
+}
+
+#services {
+  margin: auto;
+  width: 100%;
+  height: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+}
+
+#services .content {
+  text-align: center;
+  font-family: "Source Sans Pro", sans-serif;
+}
+
+#services .content p {
+  font-size: 23px;
+  margin-bottom: 10px;
+  color: #5e80d2;
+}
+
+#services .content h2 {
+  font-size: 33px;
+  color: #1f3569;
+}
+
+#services .cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 10px;
+  margin: 40px 0;
+}
+
+#services .cards .card {
+  border: none;
+  padding: 40px;
+  background-color: #fff;
+  box-shadow: 0px 2px 0px rgba(0, 0, 0, 0.1);
+  border-radius: 5px;
+  place-items: center;
+  width: 250px;
+}
+
+#services .cards .card-android {
+  border-bottom: 2px solid #3ddc84;
+}
+
+#services .cards .card-website {
+  border-bottom: 2px solid #ff3a00;
+}
+
+#services .cards .card-others {
+  border-bottom: 2px solid #5e80d2;
+}
+
+#services .cards .card-body {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+#services .cards .bi {
+  font-size: 5rem;
+  padding: 0 10px;
+}
+
+#services .cards .bi-android {
+  color: #3ddc84;
+}
+
+#services .cards .bi-code-square {
+  color: #ff3a00;
+}
+
+#services .cards .bi-chat-right {
+  color: #5e80d2;
+}
+
+#services .cards h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+#services .cards p {
+  margin-top: 10px;
+  font-size: 1rem;
+}
+
+#contact {
+  margin: auto;
+  width: 100%;
+  height: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+}
+
+#contact .content {
+  text-align: center;
+  font-family: "Source Sans Pro", sans-serif;
+}
+
+#contact .content p {
+  font-size: 23px;
+  margin-bottom: 10px;
+  color: #5e80d2;
+}
+
+#contact .content h2 {
+  font-size: 33px;
+  color: #1f3569;
+}
+
+#contact form {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  width: 600px;
+  padding: 2rem;
+}
+
+#contact form label {
+  font-size: 18px;
+  font-family: "Source Sans Pro", sans-serif;
+  margin: 10px 0;
+}
+
+#contact form input {
+  width: 100%;
+  margin: 0.5rem 0;
+  height: 50px;
+  border: none;
+  outline: none;
+  border-radius: 4px;
+}
+
+#contact form textarea {
+  width: 100%;
+  margin: 0.5rem 0;
+  border: none;
+  outline: none;
+  border-radius: 4px;
+}
+
+#contact form button {
+  width: 100%;
+  background: #1f3569;
+  border: none;
+  outline: none;
+  color: white;
+  margin: 8px 0 0 0;
+  height: 50px;
+  font-size: 18px;
+  border-radius: 4px;
+}
+
+footer {
+  width: 100vw;
+  overflow: hidden;
+  padding: 20px;
+  font-family: "Source Sans Pro", sans-serif;
+  background: #fff;
+  margin: 0;
+}
+
+footer .footer-content {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+footer .footer-content h3 {
+  font-size: 2rem;
+  color: #1f3569;
+  margin-bottom: 1rem;
+}
+
+footer .footer-content p {
+  font-size: 18px;
+  color: #5e80d2;
+  margin-bottom: 1rem;
+}
+
+footer .socials {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+footer .socials li {
+  list-style: none;
+}
+
+footer .socials li a {
+  text-decoration: none;
+  font-size: 1.5rem;
+}
+
+footer .socials li .bi-facebook {
+  color: #1877f2;
+}
+
+footer .socials li .bi-twitter {
+  color: #1da1f2;
+}
+
+footer .socials li .bi-github {
+  color: #181717;
+}
+
+footer .socials li .bi-youtube {
+  color: #ff0000;
+}
+
+footer .socials li .bi-linkedin {
+  color: #0a66c2;
+}
+
+@media (max-width: 760px) {
+  header .navbar {
+    margin: auto;
+    text-align: center;
+    background: white;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+  }
+  header .navbar #checkbtn {
+    display: block;
+  }
+  header .navbar .menu-items {
+    position: absolute;
+    background: #1f3569;
+    flex-direction: column;
+    display: block;
+    top: 90px;
+    left: -100%;
+    height: max-content;
+    width: 100%;
+  }
+  header .navbar .menu-items li {
+    padding: 25px;
+  }
+  header .navbar .menu-items li a {
+    color: white;
+  }
+  #hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 0;
+    margin-top: 33px;
+    height: max-content;
+  }
+  #hero .img img {
+    width: 370px;
+    margin-top: 30px;
+  }
+  #features {
+    padding: 0;
+    margin-top: 33px;
+    overflow: hidden;
+  }
+  #features .content h2 {
+    padding: 10px;
+  }
+  #features .content img {
+    width: 350px;
+  }
+  #features .cards {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  #services {
+    padding: 0;
+    margin-top: 33px;
+    overflow: hidden;
+  }
+  #services .content h2 {
+    padding: 10px;
+  }
+  #services .cards {
+    grid-template-columns: repeat(1, 1fr);
+    place-items: center;
+  }
+  #contact {
+    padding: 0;
+    margin-top: 33px;
+    overflow: hidden;
+  }
+  #contact .content h2 {
+    padding: 10px;
+  }
+  #contact form {
+    width: 350px;
+  }
+  footer {
+    padding: 0;
+    padding: 20px 0;
+    text-align: center;
+  }
+  footer .footer-content p {
+    padding: 10px;
+  }
+}
+
+</style>
+    <script>
+//JavaScript code here
+
+</script>
+    <style>
+@import url("https://fonts.googleapis.com/css?family=Source+Sans+Pro");
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #f1f1f1;
+}
+
+header .navbar {
+  height: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  padding: 10px 26px;
+}
+
+header .navbar .logo {
+  font-size: 2rem;
+  font-weight: 600;
+  font-family: "Source Sans Pro", sans-serif;
+  color: #1f3569;
+}
+
+header .navbar #check {
+  display: none;
+}
+
+header .navbar #check:checked ~ .menu-items {
+  left: 0;
+}
+
+header .navbar #checkbtn {
+  font-size: 33px;
+  display: none;
+}
+
+header .navbar .menu-items {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s all ease-in-out;
+}
+
+header .navbar .menu-items li {
+  list-style: none;
+  padding: 0 20px;
+}
+
+header .navbar .menu-items li a {
+  text-decoration-line: none;
+  font-size: 18px;
+  color: #1f3569;
+  text-transform: uppercase;
+}
+
+#hero {
+  margin: auto;
+  display: flex;
+  flex-direction: row;
+  padding: 30px;
+  height: 550px;
+  justify-content: space-between;
+  width: 100%;
+}
+
+#hero .text {
+  margin: auto;
+  font-family: "Source Sans Pro", sans-serif;
+  text-align: center;
+}
+
+#hero .text h1 {
+  font-size: 55px;
+  color: #1f3569;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+#hero .text p {
+  font-size: 18px;
+  padding: 18px;
+}
+
+#hero .text button {
+  padding: 8px;
+  width: 40%;
+  border-radius: 40px;
+  border: none;
+  outline: none;
+  background: #1f3569;
+  color: white;
+}
+
+#hero .img {
+  margin: auto;
+}
+
+#hero .img img {
+  width: 550px;
+}
+
+#features {
+  margin: auto;
+  width: 100%;
+  height: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+}
+
+#features .content {
+  text-align: center;
+  font-family: "Source Sans Pro", sans-serif;
+}
+
+#features .content p {
+  font-size: 23px;
+  margin-bottom: 10px;
+  color: #5e80d2;
+}
+
+#features .content h2 {
+  font-size: 33px;
+  color: #1f3569;
+}
+
+#features .content img {
+  width: 650px;
+  margin-top: 30px;
+}
+
+#features .cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 10px;
+  margin: 40px 0;
+}
+
+#features .cards .card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 300px;
+  padding: 20px;
+  box-shadow: 0px 2px 0px rgba(0, 0, 0, 0.1);
+  border-radius: 5px;
+  text-align: left;
+  background-color: #fff;
+  font-family: "Source Sans Pro", sans-serif;
+  color: #1f3569;
+}
+
+#features .cards .card i {
+  font-size: 40px;
+}
+
+#services {
+  margin: auto;
+  width: 100%;
+  height: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+}
+
+#services .content {
+  text-align: center;
+  font-family: "Source Sans Pro", sans-serif;
+}
+
+#services .content p {
+  font-size: 23px;
+  margin-bottom: 10px;
+  color: #5e80d2;
+}
+
+#services .content h2 {
+  font-size: 33px;
+  color: #1f3569;
+}
+
+#services .cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 10px;
+  margin: 40px 0;
+}
+
+#services .cards .card {
+  border: none;
+  padding: 40px;
+  background-color: #fff;
+  box-shadow: 0px 2px 0px rgba(0, 0, 0, 0.1);
+  border-radius: 5px;
+  place-items: center;
+  width: 250px;
+}
+
+#services .cards .card-android {
+  border-bottom: 2px solid #3ddc84;
+}
+
+#services .cards .card-website {
+  border-bottom: 2px solid #ff3a00;
+}
+
+#services .cards .card-others {
+  border-bottom: 2px solid #5e80d2;
+}
+
+#services .cards .card-body {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+#services .cards .bi {
+  font-size: 5rem;
+  padding: 0 10px;
+}
+
+#services .cards .bi-android {
+  color: #3ddc84;
+}
+
+#services .cards .bi-code-square {
+  color: #ff3a00;
+}
+
+#services .cards .bi-chat-right {
+  color: #5e80d2;
+}
+
+#services .cards h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+#services .cards p {
+  margin-top: 10px;
+  font-size: 1rem;
+}
+
+#contact {
+  margin: auto;
+  width: 100%;
+  height: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+}
+
+#contact .content {
+  text-align: center;
+  font-family: "Source Sans Pro", sans-serif;
+}
+
+#contact .content p {
+  font-size: 23px;
+  margin-bottom: 10px;
+  color: #5e80d2;
+}
+
+#contact .content h2 {
+  font-size: 33px;
+  color: #1f3569;
+}
+
+#contact form {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  width: 600px;
+  padding: 2rem;
+}
+
+#contact form label {
+  font-size: 18px;
+  font-family: "Source Sans Pro", sans-serif;
+  margin: 10px 0;
+}
+
+#contact form input {
+  width: 100%;
+  margin: 0.5rem 0;
+  height: 50px;
+  border: none;
+  outline: none;
+  border-radius: 4px;
+}
+
+#contact form textarea {
+  width: 100%;
+  margin: 0.5rem 0;
+  border: none;
+  outline: none;
+  border-radius: 4px;
+}
+
+#contact form button {
+  width: 100%;
+  background: #1f3569;
+  border: none;
+  outline: none;
+  color: white;
+  margin: 8px 0 0 0;
+  height: 50px;
+  font-size: 18px;
+  border-radius: 4px;
+}
+
+footer {
+  width: 100vw;
+  overflow: hidden;
+  padding: 20px;
+  font-family: "Source Sans Pro", sans-serif;
+  background: #fff;
+  margin: 0;
+}
+
+footer .footer-content {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+footer .footer-content h3 {
+  font-size: 2rem;
+  color: #1f3569;
+  margin-bottom: 1rem;
+}
+
+footer .footer-content p {
+  font-size: 18px;
+  color: #5e80d2;
+  margin-bottom: 1rem;
+}
+
+footer .socials {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+footer .socials li {
+  list-style: none;
+}
+
+footer .socials li a {
+  text-decoration: none;
+  font-size: 1.5rem;
+}
+
+footer .socials li .bi-facebook {
+  color: #1877f2;
+}
+
+footer .socials li .bi-twitter {
+  color: #1da1f2;
+}
+
+footer .socials li .bi-github {
+  color: #181717;
+}
+
+footer .socials li .bi-youtube {
+  color: #ff0000;
+}
+
+footer .socials li .bi-linkedin {
+  color: #0a66c2;
+}
+
+@media (max-width: 760px) {
+  header .navbar {
+    margin: auto;
+    text-align: center;
+    background: white;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+  }
+  header .navbar #checkbtn {
+    display: block;
+  }
+  header .navbar .menu-items {
+    position: absolute;
+    background: #1f3569;
+    flex-direction: column;
+    display: block;
+    top: 90px;
+    left: -100%;
+    height: max-content;
+    width: 100%;
+  }
+  header .navbar .menu-items li {
+    padding: 25px;
+  }
+  header .navbar .menu-items li a {
+    color: white;
+  }
+  #hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 0;
+    margin-top: 33px;
+    height: max-content;
+  }
+  #hero .img img {
+    width: 370px;
+    margin-top: 30px;
+  }
+  #features {
+    padding: 0;
+    margin-top: 33px;
+    overflow: hidden;
+  }
+  #features .content h2 {
+    padding: 10px;
+  }
+  #features .content img {
+    width: 350px;
+  }
+  #features .cards {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  #services {
+    padding: 0;
+    margin-top: 33px;
+    overflow: hidden;
+  }
+  #services .content h2 {
+    padding: 10px;
+  }
+  #services .cards {
+    grid-template-columns: repeat(1, 1fr);
+    place-items: center;
+  }
+  #contact {
+    padding: 0;
+    margin-top: 33px;
+    overflow: hidden;
+  }
+  #contact .content h2 {
+    padding: 10px;
+  }
+  #contact form {
+    width: 350px;
+  }
+  footer {
+    padding: 0;
+    padding: 20px 0;
+    text-align: center;
+  }
+  footer .footer-content p {
+    padding: 10px;
+  }
+}
+
+</style>
+    <title>Landing - AppDev</title>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="logo"><i class="bi bi-code-slash"></i> AppDev</div>
+        <input type="checkbox" name="check" id="check" />
+        <label for="check" id="checkbtn"><i class="bi bi-list"></i></label>
+        <ul class="menu-items">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+    <section id="hero">
+      <div class="text">
+        <h1>excepteur nostrud excepteur sunt</h1>
+        <p>
+          deserunt minim velit pariatur exercitation laborum ipsum cillum aliqua
+          dolor nisi ullamco sunt deserunt qui occaecat cupidatat quis ea id
+          aliqua exercitation adipisicing officia amet eu fugiat aliquip culpa
+          cillum
+        </p>
+        <button>Get Started</button>
+      </div>
+      <div class="img">
+        <img src="https://raw.githubusercontent.com/Armanidrisi/frontend-projects/main/project-1_landing-page/img/hero-bg.svg" alt="" />
+      </div>
+    </section>
+    <section id="features">
+      <div class="content">
+        <p>Features</p>
+        <h2>Quality Products is our promise..</h2>
+        <img src="https://raw.githubusercontent.com/Armanidrisi/frontend-projects/main/project-1_landing-page/img/features.png" alt="" />
+      </div>
+      <div class="cards">
+        <div class="card">
+          <i class="bi bi-check"></i>
+          <h3>Friendly Behaviour</h3>
+        </div>
+        <div class="card">
+          <i class="bi bi-check"></i>
+          <h3>Budget Friendly</h3>
+        </div>
+        <div class="card">
+          <i class="bi bi-check"></i>
+          <h3>Quality Developers</h3>
+        </div>
+        <div class="card">
+          <i class="bi bi-check"></i>
+          <h3>Maintenance Support</h3>
+        </div>
+        <div class="card">
+          <i class="bi bi-check"></i>
+          <h3>Correct time completion</h3>
+        </div>
+        <div class="card">
+          <i class="bi bi-check"></i>
+          <h3>Error Solving</h3>
+        </div>
+      </div>
+    </section>
+    <section id="services">
+      <div class="content">
+        <p>Services</p>
+        <h2>Grow your business with us</h2>
+        <div class="cards">
+          <div class="card card-android">
+            <div class="card-body">
+              <i class="bi bi-android"></i>
+              <h2>Android Apps</h2>
+              <p>
+                We have a very experienced team for app development, We offer
+                you a very attractive user interface and functions for your
+                application.
+              </p>
+            </div>
+          </div>
+          <div class="card card-website">
+            <div class="card-body">
+              <i class="bi bi-code-square"></i>
+              <h2>Website</h2>
+              <p>
+                Need a website for your bussiness or personal use ? why are you
+                waiting drop a project request now!
+              </p>
+            </div>
+          </div>
+          <div class="card card-others">
+            <div class="card-body">
+              <i class="bi bi-chat-right"></i>
+              <h2>Other</h2>
+              <p>
+                We provide you any type of technical services as you need, for
+                more details please contact us
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="content">
+        <p>Contact</p>
+        <h2>Contact Us</h2>
+      </div>
+      <form action="" method="get" accept-charset="utf-8">
+        <label for="name">Your Name</label>
+        <input type="text" name="name" id="name" value="" />
+        <label for="email">Your Email</label>
+        <input type="email" name="email" id="email" value="" />
+        <label for="subject">Subject</label>
+        <input type="text" name="subject" id="subject" value="" />
+        <label for="message">Message</label>
+        <textarea name="message" id="message" rows="8" cols="40"></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+    <footer>
+      <div class="footer-content">
+        <h3><i class="bi bi-code-slash"></i> AppDev</h3>
+        <p>
+          et duis esse non nulla aute occaecat proident dolor tempor irure irure
+          ut eu reprehenderit nulla tempor id officia nonconsectetur voluptate
+          duis cillum voluptate sit sit id laboris voluptate
+        </p>
+        <ul class="socials">
+          <li>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+          </li>
+          <li>
+            <a href="#"><i class="bi bi-twitter"></i></a>
+          </li>
+          <li>
+            <a href="#"><i class="bi bi-github"></i></a>
+          </li>
+          <li>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+          </li>
+          <li>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
