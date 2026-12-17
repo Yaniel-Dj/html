@@ -1,49 +1,39 @@
 # Yaniel HTML Gifts
 
-Biblioteca gratuita de páginas y herramientas HTML. Cada recurso podrá tener una vista previa para probarlo y un enlace para descargar el archivo original.
+Colección gratuita de páginas y herramientas HTML dedicadas a **World of Warcraft**. Cada recurso es independiente, incluye vista previa y permite descargar el archivo HTML.
 
-## Página principal
+## Catálogo
 
 - [Abrir catálogo](./index.html)
-- [Proyecto de inicio de sesión y registro](./login.html)
+- [Cuenta atrás de Azeroth](./html/cuenta-atras-wow.html)
+- [Portal de Azeroth: inicio de sesión y registro](./html/login.html)
 
-## Cómo funciona
+## Recursos incluidos
 
-La página principal muestra los HTML que se vayan incorporando a la colección. Cada recurso tendrá:
-- Nombre y descripción.
-- Vista previa en el navegador.
-- Descarga directa del archivo HTML.
-- Un enlace compartible.
+### Cuenta atrás de Azeroth
+Contador configurable para eventos, raids, aperturas y reuniones de hermandad. Permite cambiar el título y la fecha/hora local. Muestra días, horas, minutos y segundos; funciona íntegramente en el navegador.
 
-Los archivos se guardan en este repositorio de GitHub. Para publicar el catálogo, habilita **GitHub Pages** desde **Settings → Pages**, seleccionando la rama `main` y la carpeta raíz.
+### Portal de Azeroth
+Plantilla de inicio de sesión y registro con ambientación de World of Warcraft y CAPTCHA numérico. Es una demostración frontend: no crea cuentas ni autentica usuarios en un servidor. El CAPTCHA del navegador no constituye protección de seguridad real.
 
-## Añadir un nuevo HTML al catálogo
+## Añadir una nueva página de WoW
 
-1. Sube el archivo HTML al repositorio, por ejemplo dentro de la carpeta `gifts/`.
-2. Abre `index.html` y añade un objeto al arreglo `gifts` del script.
-3. Completa estos campos:
-   - `title`: nombre del recurso.
-   - `description`: descripción breve.
-   - `icon`: símbolo que lo identifica.
-   - `preview`: ruta del HTML que se abrirá como vista previa.
-   - `file`: ruta del archivo original que se descargará.
-4. Guarda los cambios. El catálogo mostrará automáticamente la nueva tarjeta.
+1. Guarda el archivo HTML dentro de la carpeta `html/`.
+2. Abre `index.html` y añade un objeto al arreglo `gifts`.
+3. Configura `title`, `description`, `icon`, `preview` y `file`.
+4. Usa rutas como `./html/nombre-del-archivo.html`.
 
-Ejemplo de entrada:
+Ejemplo:
 
 ```js
 {
-  title: "Mi nueva plantilla",
-  description: "Descripción del HTML gratuito.",
-  icon: "✦",
-  preview: "./gifts/mi-plantilla.html",
-  file: "./gifts/mi-plantilla.html"
+  title: "Nombre de la página",
+  description: "Descripción breve de la página de World of Warcraft.",
+  icon: "⚔️",
+  preview: "./html/mi-pagina-wow.html",
+  file: "./html/mi-pagina-wow.html"
 }
 ```
-
-## Proyecto de inicio de sesión
-
-El diseño Liquid Glass de inicio de sesión y registro se conserva por separado en [login.html](./login.html). Es una demostración de frontend: no crea usuarios, no guarda cuentas ni valida credenciales con una base de datos. Su CAPTCHA también se valida únicamente en el navegador y no constituye protección real de seguridad.
 
 ## Tecnologías
 
@@ -51,6 +41,4 @@ El diseño Liquid Glass de inicio de sesión y registro se conserva por separado
 - CSS3
 - JavaScript nativo
 
----
-
-Proyecto **Yaniel HTML Gifts**.
+Todas las páginas están diseñadas para funcionar de forma independiente, sin frameworks ni dependencias externas cuando no sean necesarias.
