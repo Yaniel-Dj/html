@@ -1,1 +1,389 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1220"><meta name="description" content="Tarjetas de planes con selector mensual/anual; sin pagos reales."><title>Planes del reino · Yaniel HTML Gifts</title><style>:root{color-scheme:dark;--bg:#0b1220;--panel:#131f30;--gold:#e7c77d;--muted:#aebbd0;--line:#d9c18b55}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#294768 0,transparent 48%),var(--bg);color:#f4f0e7;font-family:Georgia,"Times New Roman",serif;transition:background .25s,color .25s}a{color:inherit;text-decoration:none}.wrap{width:min(960px,calc(100% - 32px));margin:auto;padding:24px 0 60px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 18px;color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase}.top a{font-weight:bold}.top span{color:var(--muted);font:11px Arial}.hero{text-align:center;padding:65px 0 42px}.sigil{color:var(--gold);font-size:42px}.huge{font:bold clamp(65px,14vw,120px) Arial;text-shadow:0 0 35px #d4ad5544}.eyebrow{color:var(--gold);font:11px Arial;letter-spacing:4px}.hero h1{font-size:clamp(35px,7vw,65px);margin:14px 0}.hero em{color:var(--gold);font-style:normal}.lead{color:var(--muted);font:15px/1.7 Arial;max-width:600px;margin:0 auto 25px}.panel,.tiles article{background:linear-gradient(145deg,#1a2b40,#101a29);border:1px solid var(--line);padding:25px;border-radius:14px;box-shadow:0 18px 45px #0004;margin:18px auto}.narrow{width:min(560px,100%)}.center{text-align:center}.panel h2,.tiles h2{color:var(--gold)}.muted{color:var(--muted);font:12px/1.6 Arial}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border:1px solid #e7c77d;background:linear-gradient(#e7cf91,#b28a49);color:#1b1a16;border-radius:8px;font-weight:bold;font-size:13px;cursor:pointer;margin:5px}.ghost{background:transparent;color:#f4e3bc;border-color:var(--line)}label{display:block;color:var(--muted);font:12px Arial;margin:12px 0}input,select,textarea{display:block;width:100%;padding:12px;margin-top:7px;border:1px solid var(--line);border-radius:7px;background:#091321;color:#fff;font:14px Arial}input[type=checkbox]{display:inline;width:auto}input[type=range]{padding:0}textarea{resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.tiles article{margin:0}.tiles article>b{font-size:27px;color:var(--gold)}.narrow .display{font:40px monospace;text-align:right;padding:20px;overflow:auto}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.key{padding:17px 5px;border:1px solid var(--line);border-radius:8px;background:#23364c;color:#fff;font-size:17px}.key.accent{background:#9c743d;color:#160f08}.swatch{height:190px;border-radius:12px;border:1px solid #fff5;margin-bottom:20px}.qrbox{display:grid;place-items:center;margin:20px}.qrbox img{width:220px;max-width:100%;background:white;padding:8px;border-radius:8px}.timer{font:bold clamp(40px,9vw,70px) monospace;color:var(--gold);padding:25px 0}.laps{color:var(--muted);text-align:left}.checks{display:grid;grid-template-columns:1fr 1fr}.checks label{display:flex;gap:8px;align-items:center}.result{display:flex;gap:8px;align-items:center}.result input{flex:1}.demo-nav{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border:1px solid var(--line);border-radius:10px;background:#101c2b}.logo{color:var(--gold);font-weight:bold}.demo-nav #navlinks{display:flex;gap:20px}.menu-btn{display:none;background:none;border:0;color:white;font-size:22px}.clock{width:230px;height:230px;margin:15px auto 25px;border:5px solid #b28a49;border-radius:50%;position:relative;background:radial-gradient(circle,#273a50,#0b1420);box-shadow:0 0 0 8px #b28a4922,0 0 40px #0008}.clock:before{content:"XII";position:absolute;top:12px;left:calc(50% - 10px);color:var(--gold)}.hand{position:absolute;bottom:50%;left:50%;transform-origin:bottom;border-radius:5px}.hour{width:6px;height:60px;background:#e8d4a1}.minute{width:4px;height:83px;background:#d5e7f7}.second{width:2px;height:92px;background:#dc765d}.pin{position:absolute;left:calc(50% - 6px);top:calc(50% - 6px);width:12px;height:12px;background:var(--gold);border-radius:50%}.avatar{width:100px;height:100px;display:grid;place-items:center;border-radius:50%;margin:auto;background:#293f58;border:2px solid var(--gold);font-size:43px}.stats{display:flex;justify-content:center;gap:35px;margin:20px}.stats div{display:grid}.stats b{font-size:23px;color:var(--gold)}.stats small{color:var(--muted);font:10px Arial}.loader{width:110px;height:110px;border:3px solid #d7b96b44;border-top-color:var(--gold);border-radius:50%;margin:20px auto;display:grid;place-items:center;font-size:35px;color:var(--gold)}.loader.spinning{animation:spin 1.4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result-value{font-size:35px;color:var(--gold);margin:20px 0}.switch{display:flex;justify-content:center;align-items:center;gap:10px;color:var(--muted);font:13px Arial}.price{font-size:34px;color:var(--gold);margin:14px}.featured{outline:2px solid var(--gold)}canvas{display:block;max-width:100%;height:auto;margin:20px auto;background:repeating-conic-gradient(#888 0 25%,#aaa 0 50%) 50%/20px 20px;border:1px solid var(--line)}.theme-icon{font-size:70px;color:var(--gold)}body.light{color:#182235;background:linear-gradient(145deg,#e7effa,#f8f1df)}body.light .panel,body.light .tiles article{background:#fff;border-color:#b7c6d9}body.light .muted{color:#526176}body.light input,body.light select,body.light textarea{background:#fff;color:#172236}.weather-result{text-align:center;padding:25px;color:var(--gold);font-size:28px}.gamebar{display:flex;justify-content:space-around;gap:10px;color:var(--muted);font:13px Arial}.gamebar b{color:var(--gold)}.arena{height:310px;position:relative;overflow:hidden;margin:18px 0;border:1px solid var(--line);border-radius:10px;background:radial-gradient(circle at center,#1e3650,#08111d)}.bubble{position:absolute;width:48px;height:48px;border:1px solid #f5d98c;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8ed8ff 35%,#345c9b 75%);color:#13243a;cursor:pointer;box-shadow:0 0 20px #9ddcff99}.center{text-align:center}.qrbox img{display:block}@media(max-width:650px){.tiles{grid-template-columns:1fr}.demo-nav{flex-wrap:wrap}.menu-btn{display:block}.demo-nav #navlinks{display:none;width:100%;flex-direction:column;padding:15px 0}.demo-nav #navlinks.open{display:flex}.hero{padding:48px 0 28px}.two{grid-template-columns:1fr}}</style></head><body><div class="wrap" id="top"><header class="top"><a href="../index.html">✦ YANIEL · HTML GIFTS</a><span>WORLD OF WARCRAFT · HERRAMIENTA GRATUITA</span></header><main><h1 class="center">Planes del reino</h1><p class="muted center">Tarjetas de planes con selector mensual/anual; sin pagos reales.</p><section class="center"><div class="switch"><span>Mensual</span><input id="annual" type="checkbox"><span>Anual (20% menos)</span></div></section><section class="tiles" id="plans"><article><h2>Aprendiz</h2><div class="price" data-month="0">$0</div><p>Acceso a la comunidad</p><ul><li>Noticias del reino</li><li>Guías básicas</li></ul><button class="btn choose">Seleccionar</button></article><article class="featured"><h2>Campeón</h2><div class="price" data-month="5">$5</div><p>Para aventureros activos</p><ul><li>Todo lo anterior</li><li>Eventos comunitarios</li></ul><button class="btn choose">Seleccionar</button></article><article><h2>Épico</h2><div class="price" data-month="10">$10</div><p>Apoya al reino</p><ul><li>Todo lo anterior</li><li>Insignia de comunidad</li></ul><button class="btn choose">Seleccionar</button></article></section><p class="muted center">Maqueta de precios: no procesa pagos ni ofrece ventajas reales dentro del juego.</p></main><footer class="muted center">Plantilla independiente · HTML + CSS + JavaScript integrados · Yaniel HTML Gifts</footer></div><script>annual.onchange=()=>document.querySelectorAll(".price").forEach(p=>{let v=+p.dataset.month*(annual.checked?12*.8:1);p.textContent="$"+(annual.checked?v.toFixed(0):v.toFixed(2))+(annual.checked?"/año":"/mes")});document.querySelectorAll(".choose").forEach(b=>b.onclick=()=>alert("Plan de demostración: "+b.closest("article").querySelector("h2").textContent+". No se realiza ningún pago."));</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<!-- Original project: project-16_pricing_component | Source: https://github.com/Armanidrisi/frontend-projects -->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Frontend Mentor - Pricing Component With Toggle">
+  <meta name="keywords" content="Pricing Component With Toggle, Frontend Mentor">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <style>
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap");
+
+:root {
+  --gradient: hsl(236, 72%, 79%), hsl(237, 63%, 64%);
+  --purple: hsl(237, 63%, 64%);
+  --very-light-grayish-blue: hsl(240, 78%, 98%);
+  --light-grayish-blue: hsl(234, 14%, 74%);
+  --grayish-blue: hsl(233, 13%, 49%);
+  --dark-grayish-blue: hsl(232, 13%, 33%);
+  --white: white;
+  --body-font: "Montserrat", sans-serif;
+  --transition: all ease-in-out 0.3s;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 15px;
+}
+
+body {
+  -ms-overflow-style: none; /* for Internet Explorer, Edge */
+  scrollbar-width: none; /* for Firefox */
+  overflow-y: scroll;
+  box-sizing: border-box;
+  font-family: var(--body-font);
+  background-color: var(--very-light-grayish-blue);
+  background-image: url("https://raw.githubusercontent.com/Armanidrisi/frontend-projects/main/project-16_pricing_component/images/bg-top.svg"), url("https://raw.githubusercontent.com/Armanidrisi/frontend-projects/main/project-16_pricing_component/images/bg-bottom.svg");
+  background-repeat: no-repeat, no-repeat;
+  background-size: 26.5%, 26.5%;
+  background-position:
+    top 0 right -1rem,
+    bottom -4.7rem left -1.9rem;
+}
+
+body::-webkit-scrollbar {
+  display: none; /* for Chrome, Safari, and Opera */
+}
+
+main {
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  margin-top: 5rem;
+  margin-bottom: 5rem;
+}
+
+h1 {
+  color: var(--grayish-blue);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+header {
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  justify-content: center;
+  align-items: center;
+  padding: 5rem;
+  padding-bottom: 0;
+  gap: 2.6rem;
+}
+/* Toggle Section */
+nav {
+  display: inline-flex;
+  flex-direction: row;
+  gap: 1.9rem;
+  align-items: center;
+}
+
+.toggle-area {
+  border: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  width: 3.8rem;
+  height: 2.3rem;
+  border-radius: 25px;
+  background: linear-gradient(var(--gradient));
+}
+
+.toggle-btn {
+  cursor: pointer;
+  position: relative;
+  width: 1.7rem;
+  height: 1.7rem;
+  margin: 5%;
+  border-radius: 50%;
+  background-color: var(--very-light-grayish-blue);
+}
+
+.toggle-area.monthly {
+  justify-content: flex-end;
+  align-content: flex-end;
+}
+
+.toggle-area.anually {
+  justify-content: flex-start;
+  align-content: flex-start;
+}
+
+.toggle-section p {
+  color: var(--light-grayish-blue);
+}
+
+/* Pricing Section */
+
+.pricing-container {
+  display: grid;
+  width: 72%;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 auto;
+  margin-top: 5.8rem;
+  max-width: 1440px;
+}
+
+.pricing {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  border-radius: 10px;
+  padding: 2.1rem 0.8rem;
+}
+
+.container-2 {
+  background: linear-gradient(var(--gradient));
+  color: var(--white);
+  margin-top: -1.6rem;
+  margin-bottom: -1.6rem;
+  padding: 3rem 1rem;
+}
+.container-1,
+.container-3 {
+  background-color: var(--white);
+  gap: 1.3rem;
+}
+
+.pricing h2 {
+  font-size: 1.23rem;
+  font-weight: 700;
+}
+
+.container-1 h2,
+.container-1 li,
+.container-3 h2,
+.container-3 li {
+  color: var(--light-grayish-blue);
+}
+.pricing p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto;
+  font-size: 4.6rem;
+}
+
+.dollar-sign {
+  font-size: 2.5rem;
+}
+
+.container-1 p,
+.container-3 p {
+  color: var(--dark-grayish-blue);
+}
+
+hr {
+  width: 90%;
+  border-width: 0.5px;
+  margin: 0 auto;
+  border-color: transparent;
+  border-color: var(--light-grayish-blue);
+  border-style: solid;
+  opacity: 0.5;
+}
+.pricing ul {
+  list-style: none;
+  margin-top: 10px;
+}
+
+.pricing ul li {
+  padding: 1.06rem;
+}
+
+.pricing button {
+  cursor: pointer;
+  width: 90%;
+  margin: 0 auto;
+  margin-top: 1rem;
+  border-radius: 5px;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 1px;
+  padding: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  word-spacing: 3px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.container-2 button {
+  color: var(--purple);
+  background-color: var(--white);
+  transition: var(--transition);
+}
+.container-1 button,
+.container-3 button {
+  color: var(--white);
+  background: linear-gradient(var(--gradient));
+  background-repeat: no-repeat;
+  transition: background ease-in-out 0.3s;
+  transition: color ease-in-out 0.3s;
+}
+
+@media (hover: hover) {
+  .container-1 button:hover,
+  .container-3 button:hover {
+    background: transparent;
+    border-color: var(--light-grayish-blue);
+    color: var(--purple);
+    border-width: 1px;
+    transition: background ease-in-out 0.3s;
+    transition: color ease-in-out 0.3s;
+  }
+  .container-2 button:hover {
+    background-color: transparent;
+    border-color: var(--white);
+    color: var(--white);
+    border-width: 1px;
+    transition: var(--transition);
+  }
+}
+
+@media screen and (max-width: 1025px) {
+  .pricing-container {
+    width: 50%;
+    grid-template-columns: 1fr;
+    margin-top: 5.8rem;
+    gap: 5rem;
+  }
+
+  .container-2 {
+    margin-top: initial;
+    margin-bottom: initial;
+  }
+  .container-2 ul li {
+    padding: 1.06rem;
+  }
+
+  .container-2 h2 {
+    padding-top: initial;
+  }
+  .container-2 p {
+    margin-top: initial;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  body {
+    background-size: 80%, 26.5%;
+    background-position:
+      top 0 right -10rem,
+      bottom -4.7rem left -1.9rem;
+  }
+  .pricing-container {
+    width: 60%;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .pricing-container {
+    width: 90%;
+  }
+}
+
+</style>
+  <title>Pricing Component With Toggle</title>
+
+</head>
+
+<body>
+  <header>
+    <h1> Our Pricing</h1>
+    <nav>
+      <p>Annually</p>
+      <button class="toggle-area monthly">
+        <div class="toggle-btn"></div>
+      </button>
+      <p>Monthly</p>
+    </nav>
+  </header>
+  <main>
+    <section class="pricing-container">
+      <!-- Container 1 -->
+      <article class="pricing container-1">
+        <h2>Basic</h2>
+        <p class="price-1"><span class="dollar-sign">&dollar;</span>19.99</p>
+        <ul>
+          <hr>
+          <li> 500 GB Storage</li>
+          <hr>
+          <li> 2 Users Allowed</li>
+          <hr>
+          <li> Send up to 3 GB</li>
+          <hr>
+        </ul>
+        <button>Learn more</button>
+      </article>
+      <!-- Container 2 -->
+      <article class="pricing container-2">
+        <h2>Professional</h2>
+        <p class="price-2"> <span class="dollar-sign">&dollar;</span>24.99</p>
+        <ul>
+          <hr>
+          <li> 1 TB Storage</li>
+          <hr>
+          <li> 5 Users Allowed</li>
+          <hr>
+          <li> Send up to 10 GB</li>
+          <hr>
+        </ul>
+        <button>Learn more</button>
+      </article>
+      <!-- Container 3 -->
+      <article class="pricing container-3">
+        <h2>Master</h2>
+        <p class="price-3"><span class="dollar-sign">&dollar;</span>39.99</p>
+        <ul>
+          <hr>
+          <li> 2 TB Storage</li>
+          <hr>
+          <li>10 Users Allowed</li>
+          <hr>
+          <li> Send up to 20 GB</li>
+          <hr>
+        </ul>
+        <button>Learn more</button>
+      </article>
+    </section>
+  </main>
+
+  <script>
+"use strict";
+
+const toggleBtn = document.querySelector(".toggle-btn");
+const toggleArea = document.querySelector(".toggle-area");
+const basicPrice = document.querySelector(".price-1");
+const profPrice = document.querySelector(".price-2");
+const masterPrice = document.querySelector(".price-3");
+
+toggleArea.addEventListener("click", function (e) {
+  e.preventDefault();
+  if (toggleArea.classList.contains("monthly")) {
+    toggleArea.classList.remove("monthly");
+    toggleArea.classList.add("anually");
+    basicPrice.innerHTML = `<p class="price-1"> <span class="dollar-sign">&dollar;</span>199.99</p>`;
+    profPrice.innerHTML = `  <p class="price-2"> <span class="dollar-sign">&dollar;</span>249.99</p>`;
+    masterPrice.innerHTML = `  <p class="price-3"> <span class="dollar-sign">&dollar;</span>399.99</p>`;
+  } else {
+    toggleArea.classList.add("monthly");
+    toggleArea.classList.remove("anually");
+    basicPrice.innerHTML = `<p class="price-1"> <span class="dollar-sign">&dollar;</span>19.99</p>`;
+    profPrice.innerHTML = `  <p class="price-2"> <span class="dollar-sign">&dollar;</span>24.99</p>`;
+    masterPrice.innerHTML = `  <p class="price-3"> <span class="dollar-sign">&dollar;</span>39.99</p>`;
+  }
+});
+
+
+</script>
+
+</body>
+
+</html>
