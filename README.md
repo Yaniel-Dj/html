@@ -6,12 +6,15 @@ Página de inicio de sesión de demostración con una interfaz inspirada en **Li
 
 - Diseño Liquid Glass con transparencias, desenfoque, reflejos y fondos degradados.
 - Interfaz adaptable a móviles, tabletas y escritorio.
-- Campo de usuario y contraseña.
+- Inicio de sesión con usuario y contraseña.
+- Formulario de registro con nombre de usuario, correo electrónico, contraseña y confirmación.
+- Validación básica de campos y coincidencia de contraseñas en el navegador.
 - Opción para mostrar u ocultar la contraseña.
 - Opción «Recordarme».
 - Enlace de recuperación de contraseña preparado como punto de integración.
 - CAPTCHA numérico de 4 cifras generado al cargar la página.
 - Botón para generar un nuevo CAPTCHA.
+- CAPTCHA numérico independiente de 4 cifras para inicio de sesión y registro.
 - Validación del código antes de continuar.
 - Accesibilidad básica y respeto por la preferencia de movimiento reducido del dispositivo.
 
@@ -37,11 +40,12 @@ html/
 
 ## Importante: autenticación y seguridad
 
-Este proyecto es actualmente una **interfaz de demostración**. No crea sesiones ni comprueba credenciales contra una base de datos.
+Este proyecto es actualmente una **interfaz de demostración**. El formulario de registro valida los datos en el navegador, pero no guarda usuarios ni crea cuentas; el inicio de sesión tampoco crea sesiones ni comprueba credenciales contra una base de datos.
 
 El CAPTCHA actual se genera y valida en JavaScript dentro del navegador. Sirve como comprobación visual básica, pero **no es una protección de seguridad real**, porque el código puede inspeccionarse o manipularse desde el cliente. Antes de utilizar esta página en producción:
 
-- Implementa la autenticación en un backend (por ejemplo, PHP).
+- Implementa el registro y la autenticación en un backend (por ejemplo, PHP) y guarda los usuarios en una base de datos.
+- Almacena las contraseñas con un algoritmo seguro de hash (por ejemplo, Argon2id o bcrypt); nunca las guardes en texto plano.
 - Valida el CAPTCHA también en el servidor, usando un valor aleatorio almacenado del lado del servidor y con caducidad.
 - Aplica límites de intentos y protección contra ataques automatizados.
 - Usa HTTPS y gestiona las sesiones mediante cookies seguras.
