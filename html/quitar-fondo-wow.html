@@ -1,1 +1,283 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1220"><meta name="description" content="Herramienta local para quitar fondos de color mediante tolerancia y vista previa."><title>Taller de imágenes · Yaniel HTML Gifts</title><style>:root{color-scheme:dark;--bg:#0b1220;--panel:#131f30;--gold:#e7c77d;--muted:#aebbd0;--line:#d9c18b55}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#294768 0,transparent 48%),var(--bg);color:#f4f0e7;font-family:Georgia,"Times New Roman",serif;transition:background .25s,color .25s}a{color:inherit;text-decoration:none}.wrap{width:min(960px,calc(100% - 32px));margin:auto;padding:24px 0 60px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 18px;color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase}.top a{font-weight:bold}.top span{color:var(--muted);font:11px Arial}.hero{text-align:center;padding:65px 0 42px}.sigil{color:var(--gold);font-size:42px}.huge{font:bold clamp(65px,14vw,120px) Arial;text-shadow:0 0 35px #d4ad5544}.eyebrow{color:var(--gold);font:11px Arial;letter-spacing:4px}.hero h1{font-size:clamp(35px,7vw,65px);margin:14px 0}.hero em{color:var(--gold);font-style:normal}.lead{color:var(--muted);font:15px/1.7 Arial;max-width:600px;margin:0 auto 25px}.panel,.tiles article{background:linear-gradient(145deg,#1a2b40,#101a29);border:1px solid var(--line);padding:25px;border-radius:14px;box-shadow:0 18px 45px #0004;margin:18px auto}.narrow{width:min(560px,100%)}.center{text-align:center}.panel h2,.tiles h2{color:var(--gold)}.muted{color:var(--muted);font:12px/1.6 Arial}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border:1px solid #e7c77d;background:linear-gradient(#e7cf91,#b28a49);color:#1b1a16;border-radius:8px;font-weight:bold;font-size:13px;cursor:pointer;margin:5px}.ghost{background:transparent;color:#f4e3bc;border-color:var(--line)}label{display:block;color:var(--muted);font:12px Arial;margin:12px 0}input,select,textarea{display:block;width:100%;padding:12px;margin-top:7px;border:1px solid var(--line);border-radius:7px;background:#091321;color:#fff;font:14px Arial}input[type=checkbox]{display:inline;width:auto}input[type=range]{padding:0}textarea{resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.tiles article{margin:0}.tiles article>b{font-size:27px;color:var(--gold)}.narrow .display{font:40px monospace;text-align:right;padding:20px;overflow:auto}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.key{padding:17px 5px;border:1px solid var(--line);border-radius:8px;background:#23364c;color:#fff;font-size:17px}.key.accent{background:#9c743d;color:#160f08}.swatch{height:190px;border-radius:12px;border:1px solid #fff5;margin-bottom:20px}.qrbox{display:grid;place-items:center;margin:20px}.qrbox img{width:220px;max-width:100%;background:white;padding:8px;border-radius:8px}.timer{font:bold clamp(40px,9vw,70px) monospace;color:var(--gold);padding:25px 0}.laps{color:var(--muted);text-align:left}.checks{display:grid;grid-template-columns:1fr 1fr}.checks label{display:flex;gap:8px;align-items:center}.result{display:flex;gap:8px;align-items:center}.result input{flex:1}.demo-nav{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border:1px solid var(--line);border-radius:10px;background:#101c2b}.logo{color:var(--gold);font-weight:bold}.demo-nav #navlinks{display:flex;gap:20px}.menu-btn{display:none;background:none;border:0;color:white;font-size:22px}.clock{width:230px;height:230px;margin:15px auto 25px;border:5px solid #b28a49;border-radius:50%;position:relative;background:radial-gradient(circle,#273a50,#0b1420);box-shadow:0 0 0 8px #b28a4922,0 0 40px #0008}.clock:before{content:"XII";position:absolute;top:12px;left:calc(50% - 10px);color:var(--gold)}.hand{position:absolute;bottom:50%;left:50%;transform-origin:bottom;border-radius:5px}.hour{width:6px;height:60px;background:#e8d4a1}.minute{width:4px;height:83px;background:#d5e7f7}.second{width:2px;height:92px;background:#dc765d}.pin{position:absolute;left:calc(50% - 6px);top:calc(50% - 6px);width:12px;height:12px;background:var(--gold);border-radius:50%}.avatar{width:100px;height:100px;display:grid;place-items:center;border-radius:50%;margin:auto;background:#293f58;border:2px solid var(--gold);font-size:43px}.stats{display:flex;justify-content:center;gap:35px;margin:20px}.stats div{display:grid}.stats b{font-size:23px;color:var(--gold)}.stats small{color:var(--muted);font:10px Arial}.loader{width:110px;height:110px;border:3px solid #d7b96b44;border-top-color:var(--gold);border-radius:50%;margin:20px auto;display:grid;place-items:center;font-size:35px;color:var(--gold)}.loader.spinning{animation:spin 1.4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result-value{font-size:35px;color:var(--gold);margin:20px 0}.switch{display:flex;justify-content:center;align-items:center;gap:10px;color:var(--muted);font:13px Arial}.price{font-size:34px;color:var(--gold);margin:14px}.featured{outline:2px solid var(--gold)}canvas{display:block;max-width:100%;height:auto;margin:20px auto;background:repeating-conic-gradient(#888 0 25%,#aaa 0 50%) 50%/20px 20px;border:1px solid var(--line)}.theme-icon{font-size:70px;color:var(--gold)}body.light{color:#182235;background:linear-gradient(145deg,#e7effa,#f8f1df)}body.light .panel,body.light .tiles article{background:#fff;border-color:#b7c6d9}body.light .muted{color:#526176}body.light input,body.light select,body.light textarea{background:#fff;color:#172236}.weather-result{text-align:center;padding:25px;color:var(--gold);font-size:28px}.gamebar{display:flex;justify-content:space-around;gap:10px;color:var(--muted);font:13px Arial}.gamebar b{color:var(--gold)}.arena{height:310px;position:relative;overflow:hidden;margin:18px 0;border:1px solid var(--line);border-radius:10px;background:radial-gradient(circle at center,#1e3650,#08111d)}.bubble{position:absolute;width:48px;height:48px;border:1px solid #f5d98c;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8ed8ff 35%,#345c9b 75%);color:#13243a;cursor:pointer;box-shadow:0 0 20px #9ddcff99}.center{text-align:center}.qrbox img{display:block}@media(max-width:650px){.tiles{grid-template-columns:1fr}.demo-nav{flex-wrap:wrap}.menu-btn{display:block}.demo-nav #navlinks{display:none;width:100%;flex-direction:column;padding:15px 0}.demo-nav #navlinks.open{display:flex}.hero{padding:48px 0 28px}.two{grid-template-columns:1fr}}</style></head><body><div class="wrap" id="top"><header class="top"><a href="../index.html">✦ YANIEL · HTML GIFTS</a><span>WORLD OF WARCRAFT · HERRAMIENTA GRATUITA</span></header><main><h1 class="center">Taller de imágenes</h1><p class="muted center">Herramienta local para quitar fondos de color mediante tolerancia y vista previa.</p><section class="panel narrow"><label>Selecciona una imagen<input id="imagefile" type="file" accept="image/*"></label><div class="two"><label>Color a eliminar<input id="targetcolor" type="color" value="#ffffff"></label><label>Tolerancia <output id="tolout">45</output><input id="tolerance" type="range" min="0" max="180" value="45"></label></div><canvas id="canvas"></canvas><div class="actions"><button class="btn" id="remove">Quitar color</button><button class="btn ghost" id="saveimage">Descargar PNG</button></div><p class="muted">Elimina un color similar al elegido; funciona localmente. No sustituye un recorte inteligente por IA.</p></section></main><footer class="muted center">Plantilla independiente · HTML + CSS + JavaScript integrados · Yaniel HTML Gifts</footer></div><script>let img=new Image();imagefile.onchange=e=>{let f=e.target.files[0];if(!f)return;img.onload=()=>{canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;canvas.getContext("2d").drawImage(img,0,0)};img.src=URL.createObjectURL(f)};tolerance.oninput=()=>tolout.textContent=tolerance.value;remove.onclick=()=>{if(!img.src)return;let c=canvas.getContext("2d"),d=c.getImageData(0,0,canvas.width,canvas.height),hex=targetcolor.value.slice(1),r=parseInt(hex.slice(0,2),16),g=parseInt(hex.slice(2,4),16),b=parseInt(hex.slice(4,6),16),t=+tolerance.value;for(let i=0;i<d.data.length;i+=4){let dr=d.data[i]-r,dg=d.data[i+1]-g,db=d.data[i+2]-b;if(Math.sqrt(dr*dr+dg*dg+db*db)<t*1.732)d.data[i+3]=0}c.putImageData(d,0,0)};saveimage.onclick=()=>{let a=document.createElement("a");a.download="azeroth-sin-fondo.png";a.href=canvas.toDataURL("image/png");a.click()};</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<!-- Original project: project-17_remove_Signature_bg | Source: https://github.com/Armanidrisi/frontend-projects -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <style>
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  height: 100vh;
+  font-size: 62.5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+  background: #f8edfa;
+}
+
+h1 {
+  font: 2rem "Cambria", "Cochin", Georgia, Times, "Times New Roman", serif;
+  color: #38464c;
+  letter-spacing: 0.2rem;
+  padding: 0.3rem;
+}
+
+h4 {
+  font: 1rem "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+  color: #455a64;
+  text-align: center;
+  padding: 0.5rem;
+  margin: 1rem;
+}
+
+.img {
+  height: 300px;
+  /* width: auto; */
+  padding: 0.8rem 1.6rem;
+  border-radius: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+}
+
+img {
+  object-fit: contain;
+  width: 90%;
+  height: 90%;
+}
+
+.custom-file-input {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  color: #ffffff;
+  background-color: #f5af09;
+  cursor: pointer;
+  border-radius: 0.4rem;
+  font: bold 15px "Quicksand", sans-serif;
+  transition: all 0.3s ease;
+}
+
+.custom-file-input:hover {
+  background-color: #e09707;
+}
+
+.btn {
+  padding: 1rem;
+  text-align: center;
+}
+
+.btn-container {
+  display: flex;
+  justify-content: center;
+}
+
+button {
+  position: relative;
+  padding: 0.8rem 1.6rem;
+  margin: 1rem;
+  border: none;
+  outline: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font: bold 1.2rem "Quicksand", sans-serif;
+  color: #ffffff;
+  transition: all 0.2s;
+}
+
+.btn_loading .btn__text {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.btn_loading::after {
+  content: " ";
+  position: absolute;
+  width: 1.5rem;
+  height: 1.5rem;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  border: 0.4rem solid transparent;
+  border-radius: 50%;
+  border-top-color: #ffffff;
+  animation: loader 1s ease infinite;
+}
+
+#removeBgButton:active {
+  background: #007a63;
+}
+
+@keyframes loader {
+  from {
+    transform: rotate(0turn);
+  }
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media screen and (max-width: 760px) {
+  body {
+    font-size: 45%;
+  }
+  h1 {
+    font-size: 1.8rem;
+  }
+  button {
+    font-size: 1rem;
+  }
+  .img {
+    margin: 16px;
+    padding: 0;
+  }
+}
+
+</style>
+    <title>remove_bg</title>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Remove Background From Your Image</h1>
+      <h4>Upload your image here</h4>
+
+      <form>
+        <div class="img">
+          <img id="uploadedImage" src="https://raw.githubusercontent.com/Armanidrisi/frontend-projects/main/project-17_remove_Signature_bg/images/remove_bg.png" alt="image" />
+        </div>
+        <div class="btn">
+          <input
+            type="file"
+            id="fileInput"
+            accept=".jpg, .jpeg, .png"
+            style="display: none"
+          />
+          <label id="file" for="fileInput" class="custom-file-input"
+            >Choose File</label
+          >
+
+          <button
+            type="button"
+            id="removeBgButton"
+            onclick="submitHandler()"
+            style="background-color: #673ab7"
+          >
+            <span class="btn__text">Upload</span>
+          </button>
+
+          <div class="btn-container">
+            <button
+              onclick="reset()"
+              id="reloadBtn"
+              style="background-color: #ff5252"
+            >
+              Reset
+            </button>
+            <button
+              style="background-color: #009579"
+              onclick="downloadFile()"
+              id="downloadBtn"
+            >
+              Download
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </body>
+  <script>
+let imageURL;
+
+const fileInput = document.getElementById("fileInput");
+const file = document.getElementById("file");
+const uploadedImage = document.getElementById("uploadedImage");
+const removeBgButton = document.getElementById("removeBgButton");
+const downloadButton = document.getElementById("downloadBtn");
+const reloadButton = document.getElementById("reloadBtn");
+
+// Hide the download button initially
+reloadButton.style.display = "none";
+downloadButton.style.display = "none";
+
+fileInput.addEventListener("change", function (event) {
+  if (event.target.files && event.target.files[0]) {
+    const reader = new FileReader();
+
+    reader.onload = function (e) {
+      uploadedImage.src = e.target.result;
+    };
+    reader.readAsDataURL(event.target.files[0]);
+  }
+});
+
+function submitHandler() {
+  removeBgButton.classList.toggle("btn_loading");
+  const fileInput = document.getElementById("fileInput");
+  console.log(fileInput.files);
+  const image = fileInput.files[0];
+
+  if (!fileInput.files || fileInput.files.length === 0) {
+    alert("Please select an image before submitting.");
+    return;
+  }
+
+  // Multipart file
+  const formData = new FormData();
+  formData.append("image_file", image);
+  formData.append("size", "auto");
+
+  const apiKey = "5V4yNGbdJ9Dr83u6GAbxD8Vw";
+
+  fetch("https://api.remove.bg/v1.0/removebg", {
+    method: "POST",
+    headers: {
+      "X-Api-Key": apiKey,
+    },
+    body: formData,
+  })
+    .then(function (response) {
+      return response.blob();
+    })
+    .then(function (blob) {
+      console.log(blob);
+      const url = URL.createObjectURL(blob);
+      imageURL = url;
+      uploadedImage.src = url;
+      reloadButton.style.display = "block";
+      file.style.display = "none";
+
+      downloadButton.style.display = "block";
+      removeBgButton.style.display = "none";
+    })
+    .catch();
+}
+
+function downloadFile() {
+  var anchorElement = document.createElement("a");
+  anchorElement.href = imageURL;
+  anchorElement.download = "removed_bg.png";
+  document.body.appendChild(anchorElement);
+
+  anchorElement.click();
+
+  document.body.removeChild(anchorElement);
+}
+
+function reset() {
+  window.location.reload();
+}
+
+
+</script>
+</html>
