@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101522">
-  <meta name="description" content="Inicio de sesión moderno con interfaz Liquid Glass.">
-  <title>Iniciar sesión · Yaniel</title>
+  <meta name="description" content="Portal de acceso de fantasía inspirado en World of Warcraft y Azeroth.">
+  <title>Portal de Azeroth · Yaniel</title>
   <style>
     :root {
       color-scheme: dark;
@@ -146,15 +146,127 @@
     @media (prefers-reduced-motion: reduce) {
       *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
-  </style>
+
+    /* Tema de fantasía inspirado en Azeroth / World of Warcraft */
+    :root {
+      --text: #f4ead4;
+      --muted: #b9ad94;
+      --line: rgba(197,158,87,.42);
+      --glass: rgba(13,18,25,.88);
+      --blue: #80c9e8;
+      --gold: #d8b36a;
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(54,103,135,.36), transparent 42%),
+        radial-gradient(ellipse at 8% 80%, rgba(116,73,34,.24), transparent 36%),
+        radial-gradient(ellipse at 95% 70%, rgba(34,71,105,.25), transparent 38%),
+        linear-gradient(145deg,#080d13 0%,#111a23 48%,#090e15 100%);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    body::before {
+      width: 480px; height: 480px; top: -190px; right: -140px;
+      background: radial-gradient(circle,rgba(91,166,202,.2),transparent 70%);
+    }
+    body::after {
+      width: 520px; height: 520px; bottom: -260px; left: -180px;
+      background: radial-gradient(circle,rgba(183,125,54,.18),transparent 70%);
+    }
+    .scene { width: min(100%, 460px); }
+    .glass-card {
+      padding: 42px 36px 30px;
+      border: 1px solid rgba(205,166,91,.68);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg,rgba(28,39,47,.97),rgba(9,15,22,.97) 55%,rgba(26,29,31,.98));
+      -webkit-backdrop-filter: blur(24px);
+      backdrop-filter: blur(24px);
+      box-shadow: 0 28px 90px rgba(0,0,0,.72), inset 0 0 0 1px rgba(255,225,160,.08), inset 0 0 34px rgba(0,0,0,.5);
+    }
+    .glass-card::before {
+      inset: 7px; height: auto;
+      border: 1px solid rgba(205,166,91,.22);
+      background: linear-gradient(135deg,rgba(255,222,158,.055),transparent 38%,rgba(82,145,176,.035));
+      pointer-events: none;
+    }
+    .glass-card::after { inset: 2px; border-radius: 5px; border: 1px solid rgba(255,255,255,.045); }
+    .brand {
+      width: 76px; height: 76px; margin-bottom: 17px;
+      border-radius: 50%; font-size: 42px; letter-spacing: 0;
+      color: #f4d58e;
+      background: radial-gradient(circle at 35% 25%,#596c70,#18232b 68%);
+      border: 2px solid #c69c50;
+      box-shadow: 0 0 0 4px rgba(198,156,80,.12),0 0 30px rgba(95,161,193,.2),inset 0 0 18px rgba(0,0,0,.75);
+      text-shadow: 0 2px 12px rgba(255,210,119,.55);
+    }
+    .realm-kicker {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin: 0 0 13px; color: #c5a76b; font: 700 10px/1.4 Georgia,serif;
+      letter-spacing: 3px; text-align: center;
+    }
+    .realm-kicker span { width: 27px; height: 1px; background: linear-gradient(90deg,transparent,#b58a49); }
+    .realm-kicker span:last-child { transform: rotate(180deg); }
+    h1 { color: #f3e5c6; font-family: Georgia,"Times New Roman",serif; font-variant: small-caps; letter-spacing: 1px; text-shadow: 0 2px 14px rgba(0,0,0,.8); }
+    .gold-title { color: #e2bd75; text-shadow: 0 0 18px rgba(204,158,76,.22); }
+    .subtitle { color: #b8ad98; font-family: Georgia,serif; font-style: italic; }
+    .auth-tabs {
+      border: 1px solid rgba(197,158,87,.35); border-radius: 5px;
+      background: rgba(0,0,0,.38);
+    }
+    .auth-tab { border-radius: 3px; color: #c6b99f; font-family: Georgia,serif; }
+    .auth-tab[aria-selected="true"] {
+      color: #21190d; background: linear-gradient(180deg,#f0d99f,#b98b42);
+      box-shadow: inset 0 1px rgba(255,245,207,.65),0 2px 12px rgba(0,0,0,.35);
+    }
+    .field label { color: #d7c49d; font-family: Georgia,serif; letter-spacing: .3px; }
+    .input-wrap input {
+      color: #f5ead4; border: 1px solid rgba(183,151,95,.4); border-radius: 4px;
+      background: linear-gradient(180deg,rgba(0,0,0,.48),rgba(20,27,31,.72));
+      box-shadow: inset 0 2px 8px rgba(0,0,0,.5);
+      font-family: Georgia,serif;
+    }
+    .input-wrap input::placeholder { color: rgba(194,180,151,.48); }
+    .input-wrap input:focus {
+      border-color: #d4ad64; background: rgba(0,0,0,.55);
+      box-shadow: 0 0 0 2px rgba(202,159,82,.15),inset 0 2px 8px rgba(0,0,0,.5);
+    }
+    .show-password { color: #d9b875; }
+    .captcha-code {
+      border: 1px solid rgba(205,166,91,.55); border-radius: 4px;
+      color: #f2d99e; background: linear-gradient(135deg,#263641,#10171d);
+      text-shadow: 0 0 12px rgba(226,190,117,.6);
+    }
+    .captcha-refresh {
+      border: 1px solid rgba(205,166,91,.42); border-radius: 4px;
+      color: #e2c17e; background: rgba(0,0,0,.35);
+    }
+    .captcha-hint,.options { color: #b8ad98; }
+    a { color: #8fc5df; }
+    .remember input { accent-color: #c49a50; }
+    .submit {
+      border: 1px solid #e0bf7b; border-radius: 4px;
+      color: #21190d; font-family: Georgia,serif; font-variant: small-caps;
+      font-size: 17px; letter-spacing: .6px;
+      background: linear-gradient(180deg,#f0d99f 0%,#d0a85e 48%,#a87935 100%);
+      box-shadow: inset 0 1px rgba(255,248,214,.8),0 5px 18px rgba(0,0,0,.45);
+    }
+    .submit:hover { filter: brightness(1.12); box-shadow: inset 0 1px rgba(255,248,214,.8),0 0 22px rgba(206,164,88,.2); }
+    .message { color: #e7c98e; }
+    .footer { color: #968b76; }
+    .footer strong { color: #d9b875; }
+    @media (max-width: 480px) {
+      .glass-card { padding: 34px 23px 26px; border-radius: 7px; }
+      .glass-card::after { border-radius: 4px; }
+    }
+\n  </style>
 </head>
 <body>
   <main class="scene">
     <section class="glass-card" aria-labelledby="title">
       <div class="content">
-        <div class="brand" aria-label="Yaniel">Y</div>
-        <h1 id="title">Bienvenido</h1>
-        <p class="subtitle" id="authSubtitle">Inicia sesión para continuar</p>
+        <div class="brand" aria-label="Emblema de Yaniel">✦</div>\n        <div class="realm-kicker"><span></span> AZEROTH · REINO ONLINE <span></span></div>
+        <h1 id="title">Bienvenido a <span class="gold-title">Azeroth</span></h1>
+        <p class="subtitle" id="authSubtitle">Entra en tu reino y continúa tu aventura</p>
 
         <div class="auth-tabs" role="tablist" aria-label="Acceso a la cuenta">
           <button class="auth-tab" id="loginTab" type="button" role="tab" aria-selected="true" aria-controls="loginPanel">Iniciar sesión</button>
@@ -239,7 +351,7 @@
           </form>
         </div>
 
-        <p class="footer">Protegido por <strong>Yaniel</strong> · © <span id="year"></span></p>
+        <p class="footer">Un portal de <strong>Yaniel</strong> · Por la Alianza y la Horda · © <span id="year"></span></p>
       </div>
     </section>
   </main>
@@ -283,7 +395,7 @@
       nextPanel.classList.add('is-entering');
       loginTab.setAttribute('aria-selected', String(isLogin));
       registerTab.setAttribute('aria-selected', String(!isLogin));
-      authSubtitle.textContent = isLogin ? 'Inicia sesión para continuar' : 'Crea tu cuenta Yaniel';
+      authSubtitle.textContent = isLogin ? 'Inicia sesión para continuar' : 'Forja tu identidad en Azeroth';
       message.textContent = '';
       registerMessage.textContent = '';
       if (!isLogin) generateRegisterCaptcha();
