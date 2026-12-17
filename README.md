@@ -1,48 +1,71 @@
 # Yaniel HTML Gifts
 
-Colección gratuita de páginas y herramientas HTML dedicadas a **World of Warcraft**. Cada recurso es independiente, incluye vista previa y permite descargar el archivo HTML.
+Colección gratuita de páginas independientes dedicadas a **World of Warcraft**. Cada herramienta integra su propio **HTML, CSS y JavaScript en un único archivo .html**. No necesita carpetas CSS/JS ni frameworks.
 
 ## Catálogo
 
-- [Abrir catálogo](./index.html)
-- [Cuenta atrás de Azeroth](./html/cuenta-atras-wow.html)
-- [Portal de Azeroth: inicio de sesión y registro](./html/login.html)
-- [Notas de actualización de Azeroth](./html/notas-actualizacion-wow.html)
+Abre el [catálogo principal](./index.html) para ver la vista previa y descargar cada página.
 
-## Recursos incluidos
+### Páginas y herramientas
 
-### Cuenta atrás de Azeroth
-Contador configurable para eventos, raids, aperturas y reuniones de hermandad. Permite cambiar el título y la fecha/hora local. Muestra días, horas, minutos y segundos; funciona íntegramente en el navegador.
+| Página | Función |
+|---|---|
+| [Portal del reino](./html/reino-azeroth.html) | Landing page para presentar un reino y su comunidad. |
+| [Calculadora de Azeroth](./html/calculadora-azeroth.html) | Calculadora funcional con operaciones básicas. |
+| [Voces de Azeroth](./html/frases-de-azeroth.html) | Generador aleatorio de frases. |
+| [Auras de fondo](./html/cambiador-fondos-wow.html) | Cambia el color de fondo y copia su HEX. |
+| [Generador QR](./html/generador-qr-wow.html) | Genera y descarga códigos QR. Requiere internet. |
+| [Cronómetro de raid](./html/cronometro-raid.html) | Cronómetro con pausa, vueltas y reinicio. |
+| [Forja de contraseñas](./html/generador-claves-wow.html) | Genera contraseñas localmente. |
+| [Navegación de Azeroth](./html/navegacion-wow.html) | Barra responsive con menú móvil. |
+| [Portal perdido · 404](./html/404-azeroth.html) | Página de error 404. |
+| [Reloj de Azeroth](./html/reloj-azeroth.html) | Reloj analógico y digital. |
+| [Buzón de hermandad](./html/contacto-hermandad.html) | Formulario validado que abre la aplicación de correo. |
+| [Ficha de héroe](./html/perfil-personaje-wow.html) | Tarjeta editable de personaje. |
+| [Portal arcano](./html/cargando-portal.html) | Animación de carga interactiva. |
+| [Conversor de monedas](./html/conversor-monedas-wow.html) | Conversión con tasas de demostración, no cotizaciones reales. |
+| [Planes del reino](./html/planes-del-reino.html) | Tarjetas de precios de ejemplo, sin pagos. |
+| [Taller de imágenes](./html/quitar-fondo-wow.html) | Elimina un color de una imagen mediante canvas. |
+| [Luz y sombra](./html/modo-luz-sombra.html) | Alterna entre tema claro y oscuro. |
+| [Clima del mundo](./html/clima-de-azeroth.html) | Consulta el clima real por ciudad mediante Open-Meteo. |
+| [Caza de esferas](./html/juego-burbujas-wow.html) | Minijuego de reflejos con récord local. |
+| [Portal de Azeroth · Login](./html/login.html) | Inicio de sesión, registro y CAPTCHA numérico de demostración. |
+| [Cuenta atrás de Azeroth](./html/cuenta-atras-wow.html) | Contador configurable para eventos, raids y aperturas. |
+| [Notas de actualización](./html/notas-actualizacion-wow.html) | Editor local de versiones, novedades y correcciones. |
 
-### Portal de Azeroth
-Plantilla de inicio de sesión y registro con ambientación de World of Warcraft y CAPTCHA numérico. Es una demostración frontend: no crea cuentas ni autentica usuarios en un servidor. El CAPTCHA del navegador no constituye protección de seguridad real.
+## Compatibilidad y funcionamiento
 
-### Notas de actualización de Azeroth
-Editor local para crear un historial de versiones con novedades, cambios y correcciones. Guarda las publicaciones en el almacenamiento del navegador; no las publica automáticamente en un servidor.
+- Cada página nueva contiene sus estilos CSS y scripts JavaScript dentro del mismo archivo HTML.
+- Las herramientas locales funcionan directamente en el navegador, sin instalar dependencias.
+- El generador QR y el clima necesitan conexión a internet y usan servicios externos.
+- El conversor usa tasas de demostración; no es un servicio financiero ni un conversor de cotizaciones en vivo.
+- El formulario de contacto prepara un mensaje mediante `mailto:`; no envía datos a un servidor.
+- El login y CAPTCHA son una demostración frontend. No autentican usuarios ni crean cuentas reales.
+- Las notas de actualización y algunas preferencias se guardan en el almacenamiento local del navegador.
 
-## Añadir una nueva página de WoW
+## Añadir una nueva página
 
-1. Guarda el archivo HTML dentro de la carpeta `html/`.
-2. Abre `index.html` y añade un objeto al arreglo `gifts`.
+1. Guarda el archivo HTML en la carpeta `html/`.
+2. Añade su objeto al arreglo `gifts` dentro de `index.html`.
 3. Configura `title`, `description`, `icon`, `preview` y `file`.
-4. Usa rutas como `./html/nombre-del-archivo.html`.
+4. Añade el enlace y la descripción a esta lista.
 
 Ejemplo:
 
 ```js
 {
-  title: "Nombre de la página",
-  description: "Descripción breve de la página de World of Warcraft.",
+  title: "Mi nueva página WoW",
+  description: "Descripción breve.",
   icon: "⚔️",
-  preview: "./html/mi-pagina-wow.html",
-  file: "./html/mi-pagina-wow.html"
+  preview: "./html/mi-pagina.html",
+  file: "./html/mi-pagina.html"
 }
 ```
 
 ## Tecnologías
 
-- HTML5
-- CSS3
-- JavaScript nativo
+HTML5 · CSS3 · JavaScript nativo.
 
-Todas las páginas están diseñadas para funcionar de forma independiente, sin frameworks ni dependencias externas cuando no sean necesarias.
+## Créditos
+
+La colección incluye adaptaciones temáticas de los tipos de proyectos presentados en [Armanidrisi/frontend-projects](https://github.com/Armanidrisi/frontend-projects). Las implementaciones de esta colección están preparadas como páginas independientes con temática de World of Warcraft. Consulta [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) para la atribución y licencia MIT del proyecto de referencia.
