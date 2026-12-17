@@ -1,1 +1,347 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1220"><meta name="description" content="Convierte monedas con tasas de ejemplo editables."><title>Conversor de monedas · Yaniel HTML Gifts</title><style>:root{color-scheme:dark;--bg:#0b1220;--panel:#131f30;--gold:#e7c77d;--muted:#aebbd0;--line:#d9c18b55}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#294768 0,transparent 48%),var(--bg);color:#f4f0e7;font-family:Georgia,"Times New Roman",serif;transition:background .25s,color .25s}a{color:inherit;text-decoration:none}.wrap{width:min(960px,calc(100% - 32px));margin:auto;padding:24px 0 60px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 18px;color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase}.top a{font-weight:bold}.top span{color:var(--muted);font:11px Arial}.hero{text-align:center;padding:65px 0 42px}.sigil{color:var(--gold);font-size:42px}.huge{font:bold clamp(65px,14vw,120px) Arial;text-shadow:0 0 35px #d4ad5544}.eyebrow{color:var(--gold);font:11px Arial;letter-spacing:4px}.hero h1{font-size:clamp(35px,7vw,65px);margin:14px 0}.hero em{color:var(--gold);font-style:normal}.lead{color:var(--muted);font:15px/1.7 Arial;max-width:600px;margin:0 auto 25px}.panel,.tiles article{background:linear-gradient(145deg,#1a2b40,#101a29);border:1px solid var(--line);padding:25px;border-radius:14px;box-shadow:0 18px 45px #0004;margin:18px auto}.narrow{width:min(560px,100%)}.center{text-align:center}.panel h2,.tiles h2{color:var(--gold)}.muted{color:var(--muted);font:12px/1.6 Arial}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border:1px solid #e7c77d;background:linear-gradient(#e7cf91,#b28a49);color:#1b1a16;border-radius:8px;font-weight:bold;font-size:13px;cursor:pointer;margin:5px}.ghost{background:transparent;color:#f4e3bc;border-color:var(--line)}label{display:block;color:var(--muted);font:12px Arial;margin:12px 0}input,select,textarea{display:block;width:100%;padding:12px;margin-top:7px;border:1px solid var(--line);border-radius:7px;background:#091321;color:#fff;font:14px Arial}input[type=checkbox]{display:inline;width:auto}input[type=range]{padding:0}textarea{resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.tiles article{margin:0}.tiles article>b{font-size:27px;color:var(--gold)}.narrow .display{font:40px monospace;text-align:right;padding:20px;overflow:auto}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.key{padding:17px 5px;border:1px solid var(--line);border-radius:8px;background:#23364c;color:#fff;font-size:17px}.key.accent{background:#9c743d;color:#160f08}.swatch{height:190px;border-radius:12px;border:1px solid #fff5;margin-bottom:20px}.qrbox{display:grid;place-items:center;margin:20px}.qrbox img{width:220px;max-width:100%;background:white;padding:8px;border-radius:8px}.timer{font:bold clamp(40px,9vw,70px) monospace;color:var(--gold);padding:25px 0}.laps{color:var(--muted);text-align:left}.checks{display:grid;grid-template-columns:1fr 1fr}.checks label{display:flex;gap:8px;align-items:center}.result{display:flex;gap:8px;align-items:center}.result input{flex:1}.demo-nav{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border:1px solid var(--line);border-radius:10px;background:#101c2b}.logo{color:var(--gold);font-weight:bold}.demo-nav #navlinks{display:flex;gap:20px}.menu-btn{display:none;background:none;border:0;color:white;font-size:22px}.clock{width:230px;height:230px;margin:15px auto 25px;border:5px solid #b28a49;border-radius:50%;position:relative;background:radial-gradient(circle,#273a50,#0b1420);box-shadow:0 0 0 8px #b28a4922,0 0 40px #0008}.clock:before{content:"XII";position:absolute;top:12px;left:calc(50% - 10px);color:var(--gold)}.hand{position:absolute;bottom:50%;left:50%;transform-origin:bottom;border-radius:5px}.hour{width:6px;height:60px;background:#e8d4a1}.minute{width:4px;height:83px;background:#d5e7f7}.second{width:2px;height:92px;background:#dc765d}.pin{position:absolute;left:calc(50% - 6px);top:calc(50% - 6px);width:12px;height:12px;background:var(--gold);border-radius:50%}.avatar{width:100px;height:100px;display:grid;place-items:center;border-radius:50%;margin:auto;background:#293f58;border:2px solid var(--gold);font-size:43px}.stats{display:flex;justify-content:center;gap:35px;margin:20px}.stats div{display:grid}.stats b{font-size:23px;color:var(--gold)}.stats small{color:var(--muted);font:10px Arial}.loader{width:110px;height:110px;border:3px solid #d7b96b44;border-top-color:var(--gold);border-radius:50%;margin:20px auto;display:grid;place-items:center;font-size:35px;color:var(--gold)}.loader.spinning{animation:spin 1.4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result-value{font-size:35px;color:var(--gold);margin:20px 0}.switch{display:flex;justify-content:center;align-items:center;gap:10px;color:var(--muted);font:13px Arial}.price{font-size:34px;color:var(--gold);margin:14px}.featured{outline:2px solid var(--gold)}canvas{display:block;max-width:100%;height:auto;margin:20px auto;background:repeating-conic-gradient(#888 0 25%,#aaa 0 50%) 50%/20px 20px;border:1px solid var(--line)}.theme-icon{font-size:70px;color:var(--gold)}body.light{color:#182235;background:linear-gradient(145deg,#e7effa,#f8f1df)}body.light .panel,body.light .tiles article{background:#fff;border-color:#b7c6d9}body.light .muted{color:#526176}body.light input,body.light select,body.light textarea{background:#fff;color:#172236}.weather-result{text-align:center;padding:25px;color:var(--gold);font-size:28px}.gamebar{display:flex;justify-content:space-around;gap:10px;color:var(--muted);font:13px Arial}.gamebar b{color:var(--gold)}.arena{height:310px;position:relative;overflow:hidden;margin:18px 0;border:1px solid var(--line);border-radius:10px;background:radial-gradient(circle at center,#1e3650,#08111d)}.bubble{position:absolute;width:48px;height:48px;border:1px solid #f5d98c;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8ed8ff 35%,#345c9b 75%);color:#13243a;cursor:pointer;box-shadow:0 0 20px #9ddcff99}.center{text-align:center}.qrbox img{display:block}@media(max-width:650px){.tiles{grid-template-columns:1fr}.demo-nav{flex-wrap:wrap}.menu-btn{display:block}.demo-nav #navlinks{display:none;width:100%;flex-direction:column;padding:15px 0}.demo-nav #navlinks.open{display:flex}.hero{padding:48px 0 28px}.two{grid-template-columns:1fr}}</style></head><body><div class="wrap" id="top"><header class="top"><a href="../index.html">✦ YANIEL · HTML GIFTS</a><span>WORLD OF WARCRAFT · HERRAMIENTA GRATUITA</span></header><main><h1 class="center">Conversor de monedas</h1><p class="muted center">Convierte monedas con tasas de ejemplo editables.</p><section class="panel narrow"><p class="muted">Conversión demostrativa con tasas editables. No representa cotizaciones en tiempo real.</p><label>Cantidad<input id="amount" type="number" min="0" step="any" value="1"></label><div class="two"><label>De<select id="from"><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="GOLD">Oro (ficticio)</option></select></label><label>A<select id="to"><option value="EUR">EUR</option><option value="USD">USD</option><option value="GBP">GBP</option><option value="GOLD">Oro (ficticio)</option></select></label></div><div id="converted" class="result-value">0.92</div><button class="btn" id="convert">Convertir</button></section></main><footer class="muted center">Plantilla independiente · HTML + CSS + JavaScript integrados · Yaniel HTML Gifts</footer></div><script>const rates={USD:1,EUR:.92,GBP:.79,GOLD:100};function conv(){let a=+amount.value||0;converted.textContent=(a/rates[from.value]*rates[to.value]).toLocaleString("es",{maximumFractionDigits:4})+" "+to.value}convert.onclick=conv;from.onchange=to.onchange=conv;amount.oninput=conv;conv();</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<!-- Original project: project-15_currrency_convertor | Source: https://github.com/Armanidrisi/frontend-projects -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+/* Global styles */
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: steelblue;
+}
+
+/* Container for the entire form */
+.wrapper {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 30px 0;
+  max-width: 430px;
+  width: 100%;
+  border-radius: 8px;
+}
+
+/* Header style */
+h2 {
+  font-weight: 500;
+  color: white;
+}
+
+/* Styles for currency input section */
+.currency-input {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.currency-input label {
+  color: white;
+  font-weight: 400;
+  font-size: 18px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.currency-input input {
+  width: 50%;
+  padding: 10px;
+  margin-top: 3px;
+  outline: none;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+/* Styles for currency select boxes */
+.select-box {
+  display: flex;
+  gap: 10px;
+  flex-direction: row;
+  justify-content: center;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.select {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 50%;
+}
+
+.select label {
+  color: white;
+  font-weight: 400;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+.select select {
+  width: 100%;
+  margin-top: 3px;
+  padding: 10px;
+  outline: none;
+}
+
+/* Button styles */
+button {
+  cursor: pointer;
+  display: inline-block;
+  margin: 0 10px;
+  background: lightblue;
+  padding: 15px;
+  font-family: inherit;
+  font-size: 16px;
+  border: 0;
+  border-radius: 5px;
+}
+
+/* Output paragraph style */
+p.output {
+  font-weight: 300;
+  color: white;
+  display: none;
+}
+
+</style>
+    <title>Stopwatch Timer</title>
+  </head>
+  <body>
+    <div class="wrapper">
+      <h2>Currency converter</h2>
+      <div class="currency-input">
+        <label for="amount">Amount:</label>
+        <input type="number" id="amount" placeholder="Enter amount" />
+      </div>
+      <div class="select-box">
+        <div class="select">
+          <label for="from">from</label>
+          <select name="from" id="from"></select>
+        </div>
+        <div class="select">
+          <label for="to">to</label>
+          <select name="to" id="to"></select>
+        </div>
+      </div>
+      <button id="calculate">Get exchange rate</button>
+      <p class="output" id="output">₹99</p>
+    </div>
+    <script>
+const currencyCodes = [
+  "AED",
+  "AFN",
+  "XCD",
+  "ALL",
+  "AMD",
+  "ANG",
+  "AOA",
+  "AQD",
+  "ARS",
+  "AUD",
+  "AZN",
+  "BAM",
+  "BBD",
+  "BDT",
+  "XOF",
+  "BGN",
+  "BHD",
+  "BIF",
+  "BMD",
+  "BND",
+  "BOB",
+  "BRL",
+  "BSD",
+  "NOK",
+  "BWP",
+  "BYR",
+  "BZD",
+  "CAD",
+  "CDF",
+  "XAF",
+  "CHF",
+  "CLP",
+  "CNY",
+  "COP",
+  "CRC",
+  "CUP",
+  "CVE",
+  "CYP",
+  "CZK",
+  "DJF",
+  "DKK",
+  "DOP",
+  "DZD",
+  "ECS",
+  "EEK",
+  "EGP",
+  "ETB",
+  "EUR",
+  "FJD",
+  "FKP",
+  "GBP",
+  "GEL",
+  "GGP",
+  "GHS",
+  "GIP",
+  "GMD",
+  "GNF",
+  "GTQ",
+  "GYD",
+  "HKD",
+  "HNL",
+  "HRK",
+  "HTG",
+  "HUF",
+  "IDR",
+  "ILS",
+  "INR",
+  "IQD",
+  "IRR",
+  "ISK",
+  "JMD",
+  "JOD",
+  "JPY",
+  "KES",
+  "KGS",
+  "KHR",
+  "KMF",
+  "KPW",
+  "KRW",
+  "KWD",
+  "KYD",
+  "KZT",
+  "LAK",
+  "LBP",
+  "LKR",
+  "LRD",
+  "LSL",
+  "LTL",
+  "LVL",
+  "LYD",
+  "MAD",
+  "MDL",
+  "MGA",
+  "MKD",
+  "MMK",
+  "MNT",
+  "MOP",
+  "MRO",
+  "MTL",
+  "MUR",
+  "MVR",
+  "MWK",
+  "MXN",
+  "MYR",
+  "MZN",
+  "NAD",
+  "XPF",
+  "NGN",
+  "NIO",
+  "NPR",
+  "NZD",
+  "OMR",
+  "PAB",
+  "PEN",
+  "PGK",
+  "PHP",
+  "PKR",
+  "PLN",
+  "PYG",
+  "QAR",
+  "RON",
+  "RSD",
+  "RUB",
+  "RWF",
+  "SAR",
+  "SBD",
+  "SCR",
+  "SDG",
+  "SEK",
+  "SGD",
+  "SKK",
+  "SLL",
+  "SOS",
+  "SRD",
+  "STD",
+  "SVC",
+  "SYP",
+  "SZL",
+  "THB",
+  "TJS",
+  "TMT",
+  "TND",
+  "TOP",
+  "TRY",
+  "TTD",
+  "TWD",
+  "TZS",
+  "UAH",
+  "UGX",
+  "USD",
+  "UYU",
+  "UZS",
+  "VEF",
+  "VND",
+  "VUV",
+  "YER",
+  "ZAR",
+  "ZMK",
+  "ZWD",
+];
+
+// Get a NodeList of all select inputs on the page
+let selectInputs = document.querySelectorAll("select");
+console.log(selectInputs);
+// Loop through each select input
+selectInputs.forEach((selectInput) => {
+  for (let i=0;i<currencyCodes.length;i++) {
+    let option = document.createElement("option");
+    //    console.log(code);
+    option.value = currencyCodes[i];
+    option.text =currencyCodes[i];
+    selectInput.appendChild(option);
+  }
+});
+
+const calculateButton = document.getElementById("calculate");
+const amountInput = document.getElementById("amount");
+const fromCurrencySelect = document.getElementById("from");
+const toCurrencySelect = document.getElementById("to");
+const outputElement = document.getElementById("output");
+
+calculateButton.addEventListener("click", () => {
+  const amount = amountInput.value;
+  const from = fromCurrencySelect.value;
+  const to = toCurrencySelect.value;
+
+  if (amount < 1) {
+    alert("Invalid amount");
+    return;
+  }
+
+  fetch(`https://v6.exchangerate-api.com/v6/814385ebe55498d47ded4e4f/latest/${from}`)
+    .then((res) => res.json())
+    .then((response) => {
+      const conversionRate = response.conversion_rates[to];
+      if (conversionRate !== undefined) {
+        const result = amount * conversionRate;
+        outputElement.textContent = `${amount} ${from} = ${result} ${to}`;
+        outputElement.style.display = "block";
+      } else {
+        alert("Invalid currency selection");
+      }
+    })
+    .catch((e) => {
+      alert("Something went wrong");
+    });
+});
+
+</script>
+    
+  </body>
+  <!--   </body> -->
+</html>
