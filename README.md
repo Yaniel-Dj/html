@@ -8,7 +8,6 @@ Colección gratuita de páginas y herramientas HTML dedicadas a **World of Warcr
 - [Cuenta atrás de Azeroth](./html/cuenta-atras-wow.html)
 - [Portal de Azeroth: inicio de sesión y registro](./html/login.html)
 - [Notas de actualización de Azeroth](./html/notas-actualizacion-wow.html)
-- [Generador de banners de hermandad](./html/generador-banner-hermandad.html)
 
 ## Recursos incluidos
 
@@ -20,9 +19,6 @@ Plantilla de inicio de sesión y registro con ambientación de World of Warcraft
 
 ### Notas de actualización de Azeroth
 Editor local para crear un historial de versiones con novedades, cambios y correcciones. Guarda las publicaciones en el almacenamiento del navegador; no las publica automáticamente en un servidor.
-
-### Generador de banners de hermandad
-Diseñador visual con estilos, colores, nombre, lema y símbolos. Exporta el banner como imagen PNG directamente desde el navegador.
 
 ## Añadir una nueva página de WoW
 
