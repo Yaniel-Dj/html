@@ -73,6 +73,12 @@
     .auth-tab { min-height: 42px; border: 0; border-radius: 12px; color: #c6d1e4; background: transparent; font: inherit; font-size: 13px; cursor: pointer; }
     .auth-tab[aria-selected="true"] { color: #10213b; font-weight: 700; background: linear-gradient(115deg,#e8f6ff,#a0cfff 60%,#d0beff); box-shadow: 0 4px 14px rgba(91,151,230,.2); }
     [hidden] { display: none !important; }
+    .auth-panel { transform-origin: top center; }
+    .auth-panel.is-entering { animation: panelEnter .42s cubic-bezier(.2,.75,.25,1) both; }
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translateY(12px) scale(.985); filter: blur(5px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
     .field { margin: 0 0 19px; }
     .field label { display: block; margin: 0 0 9px 3px; color: #e3eafa; font-size: 13px; font-weight: 550; }
     .input-wrap { position: relative; }
@@ -155,7 +161,7 @@
           <button class="auth-tab" id="registerTab" type="button" role="tab" aria-selected="false" aria-controls="registerPanel">Crear cuenta</button>
         </div>
 
-        <div id="loginPanel">
+        <div class="auth-panel" id="loginPanel">
         <form id="loginForm" novalidate>
           <div class="field">
             <label for="username">Usuario</label>
@@ -201,7 +207,7 @@
         </form>
         </div>
 
-        <div id="registerPanel" hidden>
+        <div class="auth-panel" id="registerPanel" hidden>
           <form id="registerForm" novalidate>
             <div class="field">
               <label for="registerUsername">Nombre de usuario</label>
@@ -267,8 +273,14 @@
 
     function setAuthMode(mode) {
       const isLogin = mode === 'login';
-      loginPanel.hidden = !isLogin;
-      registerPanel.hidden = isLogin;
+      const nextPanel = isLogin ? loginPanel : registerPanel;
+      const currentPanel = isLogin ? registerPanel : loginPanel;
+      if (currentPanel !== nextPanel) currentPanel.hidden = true;
+      nextPanel.hidden = false;
+      nextPanel.classList.remove('is-entering');
+      // Reinicia la animación para que cada cambio de pestaña tenga una transición suave.
+      void nextPanel.offsetWidth;
+      nextPanel.classList.add('is-entering');
       loginTab.setAttribute('aria-selected', String(isLogin));
       registerTab.setAttribute('aria-selected', String(!isLogin));
       authSubtitle.textContent = isLogin ? 'Inicia sesión para continuar' : 'Crea tu cuenta Yaniel';
