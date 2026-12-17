@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="Inicio de sesión moderno con interfaz Liquid Glass.">
+  <title>Iniciar sesión · Yaniel</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --text: #f7f9ff;
+      --muted: #aab4c8;
+      --line: rgba(255,255,255,.22);
+      --glass: rgba(255,255,255,.105);
+      --blue: #8fc5ff;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; }
+    body {
+      min-height: 100vh; min-height: 100svh; margin: 0; padding: 28px;
+      display: grid; place-items: center; overflow-x: hidden;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 18% 18%, rgba(56,119,220,.55), transparent 38%),
+        radial-gradient(ellipse at 82% 78%, rgba(128,75,210,.48), transparent 38%),
+        linear-gradient(135deg,#101827 0%,#111426 48%,#17152b 100%);
+    }
+    body::before, body::after {
+      content: ""; position: fixed; z-index: -1; border-radius: 50%;
+      filter: blur(2px); pointer-events: none;
+    }
+    body::before {
+      width: 340px; height: 340px; top: -120px; right: -80px;
+      background: radial-gradient(circle,rgba(104,190,255,.42),transparent 70%);
+    }
+    body::after {
+      width: 420px; height: 420px; bottom: -190px; left: -130px;
+      background: radial-gradient(circle,rgba(168,112,255,.38),transparent 70%);
+    }
+    .scene { width: min(100%, 430px); position: relative; }
+    .glass-card {
+      position: relative; overflow: hidden; padding: 42px 36px 30px;
+      border: 1px solid rgba(255,255,255,.28); border-radius: 32px;
+      background: linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.055) 48%,rgba(255,255,255,.10));
+      -webkit-backdrop-filter: blur(34px) saturate(165%);
+      backdrop-filter: blur(34px) saturate(165%);
+      box-shadow: 0 28px 90px rgba(0,0,0,.38), inset 0 1px 1px rgba(255,255,255,.35), inset 0 -1px 1px rgba(255,255,255,.08);
+      animation: rise .75s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .glass-card::before {
+      content: ""; position: absolute; inset: 0 0 auto; height: 48%;
+      background: linear-gradient(160deg,rgba(255,255,255,.20),transparent 58%);
+      pointer-events: none;
+    }
+    .glass-card::after {
+      content: ""; position: absolute; inset: 1px; border-radius: 31px;
+      border: 1px solid rgba(255,255,255,.08); pointer-events: none;
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(22px) scale(.985); } to { opacity: 1; transform: none; } }
+    .content { position: relative; z-index: 1; }
+    .brand {
+      width: 68px; height: 68px; margin: 0 auto 23px; display: grid; place-items: center;
+      border-radius: 23px; font-size: 29px; font-weight: 700; letter-spacing: -2px;
+      color: white; background: linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.08));
+      border: 1px solid rgba(255,255,255,.48);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,.55),0 12px 32px rgba(0,0,0,.2);
+    }
+    h1 { margin: 0; text-align: center; font-size: clamp(27px,6vw,32px); letter-spacing: -.9px; font-weight: 650; }
+    .subtitle { margin: 10px 0 31px; text-align: center; color: var(--muted); font-size: 14px; }
+    .field { margin: 0 0 19px; }
+    .field label { display: block; margin: 0 0 9px 3px; color: #e3eafa; font-size: 13px; font-weight: 550; }
+    .input-wrap { position: relative; }
+    .input-wrap input {
+      width: 100%; height: 54px; padding: 0 48px 0 16px; border-radius: 17px;
+      border: 1px solid rgba(255,255,255,.20); outline: none; color: var(--text);
+      background: linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.055));
+      box-shadow: inset 0 1px 2px rgba(255,255,255,.09),0 5px 16px rgba(0,0,0,.08);
+      font: inherit; font-size: 14px; transition: border-color .2s,background .2s,box-shadow .2s;
+    }
+    .input-wrap input::placeholder { color: rgba(220,229,245,.48); }
+    .input-wrap input:focus {
+      border-color: rgba(143,197,255,.85); background: rgba(255,255,255,.15);
+      box-shadow: 0 0 0 4px rgba(104,174,255,.13),inset 0 1px 2px rgba(255,255,255,.12);
+    }
+    .icon {
+      position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
+      width: 20px; height: 20px; color: rgba(230,239,255,.78); pointer-events: none;
+    }
+    .show-password {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      border: 0; padding: 7px; color: #c8dfff; background: transparent;
+      font: inherit; font-size: 12px; cursor: pointer;
+    }
+    .show-password:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    .options { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 5px 1px 25px; font-size: 12px; color: #d1d9e9; }
+    .remember { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+    .remember input { width: 15px; height: 15px; accent-color: #8fc5ff; }
+    a { color: #b6d9ff; text-decoration: none; }
+    a:hover { color: white; text-decoration: underline; }
+    .submit {
+      width: 100%; min-height: 54px; border: 1px solid rgba(255,255,255,.43); border-radius: 18px;
+      color: #10213b; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+      background: linear-gradient(115deg,rgba(232,246,255,.96),rgba(160,207,255,.91) 52%,rgba(208,190,255,.94));
+      box-shadow: 0 9px 28px rgba(91,151,230,.24),inset 0 1px 1px white;
+      transition: transform .2s,filter .2s,box-shadow .2s;
+    }
+    .submit:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 13px 32px rgba(91,151,230,.34),inset 0 1px 1px white; }
+    .submit:active { transform: scale(.985); }
+    .message { min-height: 18px; margin: 14px 0 0; text-align: center; color: #ffd0d0; font-size: 12px; line-height: 1.5; }
+    .footer { margin: 25px 0 0; text-align: center; color: rgba(218,228,245,.62); font-size: 11px; }
+    .footer strong { color: #d4e8ff; font-weight: 600; }
+    @media (max-width: 480px) {
+      body { padding: 18px; }
+      .glass-card { padding: 36px 24px 27px; border-radius: 28px; }
+      .glass-card::after { border-radius: 27px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <section class="glass-card" aria-labelledby="title">
+      <div class="content">
+        <div class="brand" aria-label="Yaniel">Y</div>
+        <h1 id="title">Bienvenido</h1>
+        <p class="subtitle">Inicia sesión para continuar</p>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="username">Usuario</label>
+            <div class="input-wrap">
+              <input id="username" name="username" type="text" placeholder="Introduce tu usuario"
+                autocomplete="username" required>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.5 3.1-5.5 7-5.5s6.4 2 7 5.5"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">Contraseña</label>
+            <div class="input-wrap">
+              <input id="password" name="password" type="password" placeholder="Introduce tu contraseña"
+                autocomplete="current-password" required>
+              <button class="show-password" id="togglePassword" type="button" aria-label="Mostrar contraseña" aria-pressed="false">Mostrar</button>
+            </div>
+          </div>
+
+          <div class="options">
+            <label class="remember"><input type="checkbox" name="remember"> Recordarme</label>
+            <a href="#" id="forgotPassword">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <button class="submit" type="submit">Iniciar sesión <span aria-hidden="true">→</span></button>
+          <p class="message" id="message" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="footer">Protegido por <strong>Yaniel</strong> · © <span id="year"></span></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const password = document.getElementById('password');
+    const toggle = document.getElementById('togglePassword');
+    const message = document.getElementById('message');
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    toggle.addEventListener('click', () => {
+      const show = password.type === 'password';
+      password.type = show ? 'text' : 'password';
+      toggle.textContent = show ? 'Ocultar' : 'Mostrar';
+      toggle.setAttribute('aria-label', show ? 'Ocultar contraseña' : 'Mostrar contraseña');
+      toggle.setAttribute('aria-pressed', String(show));
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const pass = password.value;
+      message.style.color = '#ffd0d0';
+
+      if (!username || !pass) {
+        message.textContent = 'Completa tu usuario y contraseña.';
+        return;
+      }
+
+      message.style.color = '#ffe2a8';
+      message.textContent = 'Interfaz de demostración: conecta este formulario a tu sistema de autenticación.';
+    });
+
+    document.getElementById('forgotPassword').addEventListener('click', (event) => {
+      event.preventDefault();
+      message.style.color = '#d7e9ff';
+      message.textContent = 'Configura aquí la dirección de recuperación de contraseña.';
+    });
+  </script>
+</body>
+</html>
