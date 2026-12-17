@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827">
+<title>Crónicas de Azeroth · Notas de actualización</title>
+<style>
+:root{color-scheme:dark;--gold:#e7bd70;--muted:#aab6c8;--line:#ffffff20}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#344b6d 0,transparent 48%),#0b111c;color:#f4f0e7;font-family:Georgia,'Times New Roman',serif}.wrap{width:min(980px,calc(100% - 32px));margin:auto}.top{padding:25px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;align-items:center}.brand{color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-size:12px}.tag{font:12px Arial;color:var(--muted)}header.hero{text-align:center;padding:65px 0 45px}h1{font-size:clamp(34px,6vw,58px);margin:12px 0;color:#f7dfae;text-shadow:0 3px 25px #c58c3b44}.hero p{color:var(--muted);font:15px/1.7 Arial;max-width:650px;margin:auto}.rune{color:var(--gold);font-size:24px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 22px;flex-wrap:wrap}.toolbar h2{font-size:22px;margin:0;color:var(--gold)}button{cursor:pointer;border:1px solid #d6b36b66;background:linear-gradient(#59452a,#30271d);color:#ffe7b0;padding:11px 15px;border-radius:8px;font-weight:bold}.patch{border:1px solid #c69a4c55;background:linear-gradient(130deg,#182435,#101722);border-radius:13px;padding:23px;margin:16px 0;box-shadow:0 15px 40px #0005}.patch-head{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:15px}.version{font-size:25px;color:var(--gold);margin:0 0 5px}.date{font:12px Arial;color:var(--muted)}.pill{font:11px Arial;letter-spacing:1px;color:#b9e8c8;border:1px solid #75c99a66;padding:7px 10px;border-radius:30px}.patch h3{font-size:16px;color:#f2d69d;margin:20px 0 8px}.patch ul{padding-left:22px;margin:0;color:#d4d9e1;font:14px/1.8 Arial}.patch li::marker{color:var(--gold)}.empty{text-align:center;padding:50px 20px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font:14px Arial}.editor{display:none;border:1px solid var(--line);border-radius:12px;padding:20px;background:#121d2b;margin-bottom:25px}.editor.open{display:block}.editor h3{margin-top:0;color:var(--gold)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px;font:12px Arial;color:var(--muted)}input,select,textarea{width:100%;border:1px solid #ffffff26;background:#0b1420;color:#fff;border-radius:7px;padding:11px;font:14px Arial}textarea{min-height:85px;resize:vertical}.wide{grid-column:1/-1}.editor-actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}.secondary{background:#202c3c;border-color:#ffffff25;color:#dce6f5}.remove{background:#48272a;border-color:#a95a5a;color:#ffd1d1;padding:7px 10px;font-size:11px}.patch-actions{display:flex;justify-content:flex-end;margin-top:12px}footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:#7f8da1;font:12px Arial;margin-top:55px}@media(max-width:600px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.top{align-items:flex-start;flex-direction:column}.patch{padding:17px}}
+</style></head>
+<body><div class="wrap">
+<div class="top"><div class="brand">✦ Crónicas de Azeroth</div><div class="tag">CENTRO DE NOTICIAS · WORLD OF WARCRAFT</div></div>
+<header class="hero"><div class="rune">✧ ⚔ ✧</div><h1>Notas de actualización</h1><p>Las últimas noticias de tu reino. Consulta cambios, novedades, ajustes de clases y correcciones en un solo lugar.</p></header>
+<div class="toolbar"><h2>Historial de versiones</h2><button id="toggle">＋ Nueva actualización</button></div>
+<section class="editor" id="editor"><h3>Publicar una actualización</h3><div class="grid">
+<label class="field">Versión<input id="version" placeholder="Ej. 3.3.5a - Build 102"></label>
+<label class="field">Fecha<input id="date" type="date"></label>
+<label class="field wide">Título<input id="title" placeholder="Ej. Actualización de contenido"></label>
+<label class="field">Novedades<textarea id="features" placeholder="Una novedad por línea"></textarea></label>
+<label class="field">Cambios y ajustes<textarea id="changes" placeholder="Un cambio por línea"></textarea></label>
+<label class="field wide">Correcciones<textarea id="fixes" placeholder="Una corrección por línea"></textarea></label>
+</div><div class="editor-actions"><button id="publish">Publicar en esta página</button><button class="secondary" id="cancel">Cancelar</button></div><p class="tag">Las publicaciones se guardan en este navegador. Para compartirlas con todos, descarga o publica este HTML actualizado en tu servidor.</p></section>
+<main id="feed" aria-live="polite"></main>
+<footer>Forjado para las comunidades de World of Warcraft · Plantilla HTML independiente</footer>
+</div>
+<script>
+const KEY='azeroth-patch-notes-v1';
+const sample=[{id:'sample',version:'3.3.5a · Ejemplo',date:new Date().toISOString().slice(0,10),title:'Bienvenido al registro de actualizaciones',features:['Usa «Nueva actualización» para redactar las noticias de tu reino.','Organiza cada publicación por versión y fecha.'],changes:['Añade aquí ajustes de clases, objetos y sistemas.'],fixes:['Describe aquí los errores corregidos.']}];
+let posts=load();
+function load(){try{const saved=JSON.parse(localStorage.getItem(KEY));return Array.isArray(saved)?saved:sample}catch{return sample}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(posts))}catch{}}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function lines(s){return String(s||'').split('\n').map(x=>x.trim()).filter(Boolean)}
+function render(){const feed=document.getElementById('feed');if(!posts.length){feed.innerHTML='<div class="empty">Todavía no hay actualizaciones. Publica la primera noticia de tu reino.</div>';return}
+feed.innerHTML=posts.map(p=>'<article class="patch"><div class="patch-head"><div><h2 class="version">'+esc(p.version)+'</h2><div class="date">'+esc(p.date)+' · '+esc(p.title)+'</div></div><span class="pill">ACTUALIZACIÓN</span></div>'+section('Novedades',p.features,'✦')+section('Cambios y ajustes',p.changes,'⚒')+section('Correcciones',p.fixes,'✓')+(p.id==='sample'?'':'<div class="patch-actions"><button class="remove" data-remove="'+esc(p.id)+'">Eliminar publicación</button></div>')+'</article>').join('')}
+function section(title,items,icon){if(!items||!items.length)return '';return '<h3>'+icon+' '+title+'</h3><ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'}
+const editor=document.getElementById('editor');document.getElementById('toggle').onclick=()=>editor.classList.toggle('open');document.getElementById('cancel').onclick=()=>editor.classList.remove('open');
+document.getElementById('publish').onclick=()=>{const version=document.getElementById('version').value.trim(),title=document.getElementById('title').value.trim();if(!version||!title){alert('Escribe al menos la versión y el título.');return}
+posts.unshift({id:Date.now().toString(),version,date:document.getElementById('date').value||new Date().toISOString().slice(0,10),title,features:lines(document.getElementById('features').value),changes:lines(document.getElementById('changes').value),fixes:lines(document.getElementById('fixes').value)});save();render();editor.classList.remove('open');['version','title','features','changes','fixes'].forEach(id=>document.getElementById(id).value='')};
+document.getElementById('feed').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;if(confirm('¿Eliminar esta publicación de este navegador?')){posts=posts.filter(p=>p.id!==b.dataset.remove);save();render()}});
+render();
+</script></body></html>
