@@ -94,6 +94,23 @@
       font: inherit; font-size: 12px; cursor: pointer;
     }
     .show-password:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    .captcha-box { margin: 0 0 22px; }
+    .captcha-row { display: flex; align-items: center; gap: 10px; }
+    .captcha-code {
+      min-width: 116px; height: 52px; display: grid; place-items: center;
+      padding: 0 16px; border: 1px solid rgba(255,255,255,.28); border-radius: 15px;
+      color: #f4f8ff; background: linear-gradient(135deg,rgba(255,255,255,.19),rgba(255,255,255,.06));
+      font-size: 22px; font-weight: 750; letter-spacing: 7px; text-shadow: 0 2px 12px rgba(143,197,255,.5);
+      user-select: none;
+    }
+    .captcha-refresh {
+      width: 44px; height: 44px; flex: 0 0 44px; border: 1px solid rgba(255,255,255,.22);
+      border-radius: 14px; color: #dcecff; background: rgba(255,255,255,.10);
+      font: inherit; font-size: 20px; cursor: pointer;
+    }
+    .captcha-row .input-wrap { flex: 1; min-width: 0; }
+    .captcha-row input { padding-right: 12px; }
+    .captcha-hint { margin: 8px 2px 0; color: var(--muted); font-size: 11px; }
     .options { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 5px 1px 25px; font-size: 12px; color: #d1d9e9; }
     .remember { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
     .remember input { width: 15px; height: 15px; accent-color: #8fc5ff; }
@@ -150,6 +167,20 @@
             </div>
           </div>
 
+          <div class="field captcha-box">
+            <label for="captchaInput">Verificación numérica</label>
+            <div class="captcha-row">
+              <output class="captcha-code" id="captchaCode" aria-label="Código CAPTCHA">0000</output>
+              <button class="captcha-refresh" id="refreshCaptcha" type="button" aria-label="Generar otro código" title="Generar otro código">↻</button>
+              <div class="input-wrap">
+                <input id="captchaInput" name="captcha" type="text" inputmode="numeric"
+                  pattern="[0-9]{4}" maxlength="4" placeholder="Código" autocomplete="off"
+                  aria-label="Introduce los cuatro números" required>
+              </div>
+            </div>
+            <p class="captcha-hint">Escribe los 4 números que aparecen.</p>
+          </div>
+
           <div class="options">
             <label class="remember"><input type="checkbox" name="remember"> Recordarme</label>
             <a href="#" id="forgotPassword">¿Olvidaste tu contraseña?</a>
@@ -169,7 +200,17 @@
     const password = document.getElementById('password');
     const toggle = document.getElementById('togglePassword');
     const message = document.getElementById('message');
+    const captchaCode = document.getElementById('captchaCode');
+    const captchaInput = document.getElementById('captchaInput');
 
+    function generateCaptcha() {
+      const code = String(Math.floor(1000 + Math.random() * 9000));
+      captchaCode.textContent = code;
+      captchaInput.value = '';
+    }
+
+    generateCaptcha();
+    document.getElementById('refreshCaptcha').addEventListener('click', generateCaptcha);
     document.getElementById('year').textContent = new Date().getFullYear();
 
     toggle.addEventListener('click', () => {
@@ -184,6 +225,7 @@
       event.preventDefault();
       const username = document.getElementById('username').value.trim();
       const pass = password.value;
+      const enteredCaptcha = captchaInput.value.trim();
       message.style.color = '#ffd0d0';
 
       if (!username || !pass) {
@@ -191,8 +233,15 @@
         return;
       }
 
+      if (!/^\\d{4}$/.test(enteredCaptcha) || enteredCaptcha !== captchaCode.textContent) {
+        message.textContent = 'El CAPTCHA no es correcto. Inténtalo de nuevo.';
+        generateCaptcha();
+        return;
+      }
+
       message.style.color = '#ffe2a8';
-      message.textContent = 'Interfaz de demostración: conecta este formulario a tu sistema de autenticación.';
+      message.textContent = 'CAPTCHA correcto. Interfaz de demostración: conecta este formulario a tu sistema de autenticación.';
+      generateCaptcha();
     });
 
     document.getElementById('forgotPassword').addEventListener('click', (event) => {
