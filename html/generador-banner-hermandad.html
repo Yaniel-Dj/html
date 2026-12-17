@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827">
+<title>Forja de Hermandades · Generador de banners WoW</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0,#263b58,transparent 45%),#0b101a;color:#f1f4f8;font-family:Arial,Helvetica,sans-serif}.wrap{width:min(1100px,calc(100% - 30px));margin:auto}.top{padding:24px 0;border-bottom:1px solid #ffffff20;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#e8c77e}.top small{color:#94a3b8}.hero{text-align:center;padding:38px 0 28px}.hero h1{font-family:Georgia,serif;color:#f2d99e;font-size:clamp(30px,5vw,46px);margin:0 0 9px}.hero p{color:#aeb9c9;font-size:14px;line-height:1.6;margin:0}.workspace{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start;padding-bottom:50px}.panel,.stage{border:1px solid #ffffff20;border-radius:14px;background:linear-gradient(145deg,#1a2636,#111a27);padding:19px;box-shadow:0 18px 40px #0004}.panel h2{font:20px Georgia,serif;color:#e8c77e;margin:0 0 17px}.field{display:flex;flex-direction:column;gap:6px;margin:13px 0;color:#b7c2d1;font-size:12px}input,select{width:100%;padding:11px;border-radius:7px;border:1px solid #ffffff25;background:#0b1420;color:white;font:14px Arial}input[type=color]{height:42px;padding:4px}.colorrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{border:1px solid #e0bd6b88;border-radius:8px;background:linear-gradient(#66502d,#3b2e1d);color:#ffe8b3;font-weight:bold;padding:12px 14px;cursor:pointer}.btn.secondary{background:#253448;border-color:#ffffff2b;color:#e4edf8}.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.stage{min-width:0}.stage-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px;color:#aeb9c9;font-size:12px}.canvas-wrap{width:100%;overflow:hidden;border-radius:9px;background:#080d15;border:1px solid #ffffff25}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}.hint{color:#8291a5;font-size:12px;line-height:1.6;margin:13px 0 0}footer{text-align:center;border-top:1px solid #ffffff20;padding:23px;color:#8190a5;font-size:12px}@media(max-width:800px){.workspace{grid-template-columns:1fr}.panel{order:2}.stage{order:1}}@media(max-width:480px){.top{align-items:flex-start;flex-direction:column}.panel,.stage{padding:14px}}
+</style></head>
+<body><div class="wrap">
+<div class="top"><div class="brand">✦ Forja de Hermandades</div><small>HERRAMIENTA GRATUITA · WORLD OF WARCRAFT</small></div>
+<header class="hero"><h1>Forja tu estandarte</h1><p>Crea un banner para tu hermandad, comunidad o evento. Personaliza el diseño y guarda tu creación en PNG.</p></header>
+<main class="workspace">
+<section class="panel"><h2>Personaliza tu banner</h2>
+<label class="field">Nombre de la hermandad<input id="guild" maxlength="34" value="Hijos de Azeroth"></label>
+<label class="field">Frase o lema<input id="motto" maxlength="60" value="La unión hace la fuerza"></label>
+<label class="field">Texto inferior<input id="footerText" maxlength="45" value="Reclutamiento abierto · Únete a nosotros"></label>
+<label class="field">Estilo<select id="style"><option value="alliance">Alianza · Azul y plata</option><option value="horde">Horda · Rojo y acero</option><option value="arcane">Arcano · Violeta y oro</option><option value="nature">Naturaleza · Verde y oro</option><option value="dark">Ébano · Negro y oro</option></select></label>
+<div class="colorrow"><label class="field">Color principal<input type="color" id="primary" value="#173b66"></label><label class="field">Color de acento<input type="color" id="accent" value="#e8c77e"></label></div>
+<label class="field">Símbolo<select id="symbol"><option>⚔</option><option>✦</option><option>☠</option><option>🐉</option><option>🛡</option><option>♜</option><option>❖</option></select></label>
+<div class="buttons"><button class="btn" id="download">↓ Descargar PNG</button><button class="btn secondary" id="reset">Restablecer</button></div>
+<p class="hint">La imagen se genera localmente en tu navegador. No se suben tus textos ni tu diseño a ningún servidor.</p>
+</section>
+<section class="stage"><div class="stage-head"><strong>VISTA PREVIA</strong><span>Formato 16:9 · 1600 × 900</span></div><div class="canvas-wrap"><canvas id="banner" width="1600" height="900" aria-label="Vista previa del banner generado"></canvas></div><p class="hint">Consejo: usa un nombre corto para que destaque en Discord, foros y páginas de hermandad.</p></section>
+</main><footer>Forjado para las hermandades de Azeroth · HTML, CSS y JavaScript</footer></div>
+<script>
+const canvas=document.getElementById('banner'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+const palettes={alliance:['#173b66','#e8c77e'],horde:['#641f25','#e8b7a0'],arcane:['#35215f','#e6c77d'],nature:['#1c4937','#d8c17b'],dark:['#171a22','#e8c77e']};
+function draw(){const w=canvas.width,h=canvas.height,primary=$('primary').value,accent=$('accent').value;
+let g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,primary);g.addColorStop(.55,'#101827');g.addColorStop(1,'#080d15');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+const glow=ctx.createRadialGradient(w*.5,h*.48,30,w*.5,h*.48,690);glow.addColorStop(0,accent+'35');glow.addColorStop(1,accent+'00');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+ctx.strokeStyle=accent;ctx.globalAlpha=.75;ctx.lineWidth=5;ctx.strokeRect(42,42,w-84,h-84);ctx.globalAlpha=.32;ctx.lineWidth=2;ctx.strokeRect(61,61,w-122,h-122);ctx.globalAlpha=1;
+for(let i=0;i<28;i++){const x=(i*197)%w,y=(i*311)%h;ctx.fillStyle=accent;ctx.globalAlpha=.22+(i%4)*.1;ctx.beginPath();ctx.arc(x,y,2+(i%3),0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+ctx.textAlign='center';ctx.shadowColor='#000';ctx.shadowBlur=22;ctx.fillStyle=accent;ctx.font='bold 112px Georgia,serif';ctx.fillText($('symbol').value,w/2,285);
+ctx.shadowBlur=14;ctx.fillStyle='#fff3d5';let name=$('guild').value.trim()||'Nombre de hermandad';let size= name.length>23?76:name.length>16?92:112;ctx.font='bold '+size+'px Georgia,serif';ctx.fillText(name,w/2,475,1380);
+ctx.shadowBlur=8;ctx.fillStyle=accent;ctx.font='italic 42px Georgia,serif';ctx.fillText($('motto').value.trim(),w/2,555,1350);
+ctx.fillStyle='#dce4ee';ctx.font='28px Arial,sans-serif';ctx.fillText($('footerText').value.trim(),w/2,735,1350);
+ctx.shadowBlur=0;ctx.globalAlpha=.7;ctx.fillStyle=accent;ctx.fillRect(250,625,1100,2);ctx.globalAlpha=1;
+}
+['guild','motto','footerText','primary','accent','symbol'].forEach(id=>$(id).addEventListener('input',draw));
+$('style').addEventListener('change',()=>{const p=palettes[$('style').value];$('primary').value=p[0];$('accent').value=p[1];draw()});
+$('download').onclick=()=>{const a=document.createElement('a');a.download='banner-hermandad-wow.png';a.href=canvas.toDataURL('image/png');a.click()};
+$('reset').onclick=()=>{$('guild').value='Hijos de Azeroth';$('motto').value='La unión hace la fuerza';$('footerText').value='Reclutamiento abierto · Únete a nosotros';$('style').value='alliance';$('primary').value=palettes.alliance[0];$('accent').value=palettes.alliance[1];$('symbol').value='⚔';draw()};
+draw();
+</script></body></html>
